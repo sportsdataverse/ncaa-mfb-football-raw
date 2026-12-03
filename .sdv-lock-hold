@@ -1,0 +1,2 @@
+CFB rebuild in progress: keep the sdv-py pin until the rebuild is done (owner 2026-12-03 18:37 ET, ACC-2026-0138)
+Remove this file to let sdv_lock_refresh.sh move uv.lock to sdv-py main again.
