@@ -28,9 +28,12 @@ combined one-session runner (`scripts/run_mfb_capture.sh`).
 | — | full historical backfill orchestrator (01+04+02+05 per season, newest→oldest, commits per stage) | — | `scripts/run_backfill_all.sh` | online | every stage resumable | `NCAA_VENDOR=decodo_patchright ./scripts/run_backfill_all.sh 2026 2014` |
 | — | combined runner (01 + 04 + 02 in one browser session) | `python/ncaa_mfb_raw_scrape/mfb_run.py` | `scripts/run_mfb_capture.sh` | online | as above | `NCAA_VENDOR=decodo_patchright ./scripts/run_mfb_capture.sh --academic-year 2026 --rosters --max-contests 20` |
 
-`scripts/_env.sh` is sourced by every launcher (not run): repo root, sdv-py
-sibling venv resolution (droplet `/mnt/sdv_repos/sdv-py` first, then the
-Windows dev box), `PYTHONPATH`, `PYTHONUNBUFFERED`, transport (`NCAA_VENDOR`
+`scripts/_env.sh` is sourced by every launcher except `run_backfill_all.sh`
+(which sources `scripts/_venv.sh` directly and pins `uv.lock` with a
+`.sdv-lock-hold` for its run): repo root, this
+repo's uv-locked `.venv` (`scripts/_venv.sh` syncs it with
+`uv sync --frozen --all-extras --all-groups` when `uv.lock` changed),
+`PYTHONPATH`, `PYTHONUNBUFFERED`, transport (`NCAA_VENDOR`
 preferred; `MFB_PROXY_POOL` from `.Renviron` Decodo creds as fallback;
 `OFFLINE=1` skips it), timestamped `logs/<stage>_<ts>.log` with a printed
 `tail -f` watch line, and an `EXIT=<rc>` trailer that propagates the Python
@@ -78,8 +81,8 @@ in README.md "Runtime" and `docs/DESIGN.md`.
 ## Tests
 
 ```sh
-PYTHONPATH="/mnt/sdv_repos/sdv-py:$PWD/python" \
-  /mnt/sdv_repos/sdv-py/.venv/bin/python -m pytest python/ tests/ -q
+uv sync --frozen --all-extras --all-groups   # dev box / CI; on the droplet let a launcher sync (it takes the venv lock)
+uv run --frozen pytest python/ tests/ -q
 ```
 
 `tests/test_mfb_stages.py` is the stage gate: each shim delegates with its

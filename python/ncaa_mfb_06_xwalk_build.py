@@ -29,7 +29,7 @@ this repo's tree stays academic-year keyed (ay = season + 1).
 
 Usage::
 
-    ./.venv-or-sdv-py-python python/ncaa_mfb_06_xwalk_build.py --academic-year 2026
+    bash scripts/run_06_xwalk.sh --academic-year 2026     # the repo's locked .venv
     python python/ncaa_mfb_06_xwalk_build.py --all          # 2014..2026
 """
 

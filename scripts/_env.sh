@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Shared env for the run_*.sh launchers -- `source` it, never run it.
 #
-# Sets: ROOT (repo root, cwd), SDV_PY, PY (venv python), PYTHONPATH,
+# Sets: ROOT (repo root, cwd), PY (this repo's uv-locked .venv, via _venv.sh), PYTHONPATH,
 # PYTHONUNBUFFERED/PYTHONIOENCODING, and -- for ONLINE stages -- the transport
 # (NCAA_VENDOR preferred; MFB_PROXY_POOL fallback from .Renviron Decodo creds).
 # Pass OFFLINE=1 before sourcing to skip the transport block entirely.
@@ -13,16 +13,8 @@
 cd "$(dirname "${BASH_SOURCE[0]}")/.." || exit 1   # -> ncaa-mfb-football-raw repo root
 ROOT="$(pwd)"
 
-# sdv-py sibling checkout: droplet layout first, then the Windows dev box.
-SDV_PY="${SDV_PY:-}"
-if [ -z "${SDV_PY}" ]; then
-  for c in /mnt/sdv_repos/sdv-py "C:/Users/saiem/Documents/GitHub-Data/sdv-dev/sdv-py"; do
-    [ -d "$c" ] && SDV_PY="$c" && break
-  done
-fi
-# .venv layout is OS-dependent: Linux/droplet = .venv/bin, Windows = .venv/Scripts
-if [ -x "${SDV_PY}/.venv/bin/python" ]; then PY="${PY:-${SDV_PY}/.venv/bin/python}"
-else PY="${PY:-${SDV_PY}/.venv/Scripts/python.exe}"; fi
+# This repo's own locked .venv (uv.lock pins sportsdataverse), not a sibling sdv-py checkout.
+. scripts/_venv.sh || exit 1
 
 if [ -n "${OFFLINE:-}" ]; then
   echo "offline stage: no proxy / transport needed"
@@ -35,13 +27,13 @@ elif [ -n "${NCAA_VENDOR:-}" ]; then
   # idempotent and ~0.7s when everything is already present, so it either fixes
   # the box or fails here where the message is honest.
   #
-  # Needed because ${PY} is sdv-py's venv, which declares patchright only in its
-  # `all` extra; a plain `uv sync` there drops it (that is how it went missing).
+  # patchright is declared in pyproject.toml (and comes with sdv-py's `all` extra), so a
+  # `uv sync --frozen --all-extras --all-groups` keeps it; the browser build is installed here.
   # Note the chromium revision is pinned per patchright version -- a populated
   # ms-playwright cache does NOT imply the right build is present.
   if ! timeout 900 "${PY}" -m patchright install chromium >/dev/null 2>&1; then
     echo "ERROR: ${PY} cannot provide the patchright chromium transport." >&2
-    echo "       Fix: (cd ${SDV_PY} && uv sync --extra all && .venv/bin/patchright install chromium)" >&2
+    echo "       Fix: (cd ${ROOT} && uv sync --frozen --all-extras --all-groups && ${PY} -m patchright install chromium)" >&2
     exit 2
   fi
 else
@@ -61,7 +53,6 @@ else
   fi
 fi
 
-export PYTHONPATH="${SDV_PY}:${ROOT}/python"
 export PYTHONUNBUFFERED=1 PYTHONIOENCODING=utf-8
 
 # run_stage <log-prefix> <python-entrypoint> [args...]

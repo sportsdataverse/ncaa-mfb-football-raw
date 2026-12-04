@@ -13,9 +13,14 @@ ROOT="$(pwd)"
 START="${1:?start academic year (e.g. 2022)}"
 END="${2:?end academic year (e.g. 2009)}"
 export NCAA_VENDOR="${NCAA_VENDOR:-decodo_patchright}"
-SDV_PY="${SDV_PY:-/mnt/sdv_repos/sdv-py}"
-PY="${SDV_PY}/.venv/bin/python"
-export PYTHONPATH="${SDV_PY}:${ROOT}/python" PYTHONUNBUFFERED=1 PYTHONIOENCODING=utf-8
+. scripts/_venv.sh || exit 1   # this repo's locked .venv; sets PY and PYTHONPATH=$ROOT/python
+export PYTHONUNBUFFERED=1 PYTHONIOENCODING=utf-8
+# This run holds the venv's shared lock for days. If uv.lock moved meanwhile, every daily cron would
+# find the venv stale and refuse to run, so pin the lock for the run (sdv_lock_refresh.sh honours the file).
+if [ ! -e .sdv-lock-hold ]; then
+  echo "run_backfill_all.sh ${START}..${END} running (pid $$): keep the sdv-py pin until it exits" > .sdv-lock-hold
+  trap 'rm -f .sdv-lock-hold' EXIT
+fi
 # Chromium writes its temp profiles to $TMPDIR; keep them on the block storage,
 # not the small root disk (2026-08-21: leaked profiles filled /).
 export TMPDIR=/mnt/sdv_repos/tmp

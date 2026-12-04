@@ -31,7 +31,7 @@ jobs:
           python-version: '3.12'
           cache-dependency-glob: uv.lock
       - name: Install
-        run: uv sync --frozen --dev
+        run: uv sync --frozen --all-extras --all-groups
       - name: Tests
         run: uv run pytest -q
       - name: Lint
