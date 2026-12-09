@@ -63,3 +63,4 @@ log -> logs/daily_mfb_parse_20261208_104358.log  (watch: tail -f logs/daily_mfb_
 ay2027: {'skipped': 1638}
 EXIT=0
 [2026-12-08 15:43:59Z] daily mfb stages done (rc_total=0)
+[2026-12-08 15:44:02Z] daily mfb done EXIT=0
