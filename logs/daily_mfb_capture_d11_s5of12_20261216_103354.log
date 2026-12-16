@@ -1,0 +1,11 @@
+transport: NCAA_VENDOR=decodo_patchright (canary_vendors.toml) shard 5/12
+discovered 138 MFB teams (ay=2027 div=11)
+team pages 25/138: 274 contests
+team pages 50/138: 502 contests
+team pages 75/138: 689 contests
+team pages 100/138: 815 contests
+team pages 125/138: 883 contests
+discovered 904 MFB contests
+shard 5/12: 75 contests
+capture: {'captured': 0, 'skipped': 75, 'failed': 0}
+EXIT=0
