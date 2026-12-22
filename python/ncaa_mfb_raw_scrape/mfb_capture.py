@@ -148,7 +148,8 @@ def capture_season(
             break
         result = capture_contest(fetch_fn, contest_id, out_dir, academic_year)
         stats[result] += 1
-        consecutive = consecutive + 1 if result == "failed" else 0
+        if result != "skipped":  # a stored game says nothing about the site
+            consecutive = consecutive + 1 if result == "failed" else 0
         if (
             log_every
             and result != "skipped"

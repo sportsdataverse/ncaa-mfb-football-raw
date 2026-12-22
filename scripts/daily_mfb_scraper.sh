@@ -136,6 +136,8 @@ mkdir -p logs
       run_wave "daily_mfb_capture_d${div}" "${common[@]}" --max-contests "${per_shard}" || rc=1
       grep -h "discovered .* contests\|capture:" logs/daily_mfb_capture_d${div}_s*of${WORKERS}_$(date +%Y%m%d)_*.log 2>/dev/null | sort | uniq -c
     fi
+    # a team page that was never read hides that team's games: the capture goes on, the run still reports it
+    grep -hs "team pages not read" logs/daily_mfb_{capture,refresh}_d${div}_*"$(date +%Y%m%d)"_*.log | sort -u | grep . && rc=1
     [ "$rc" -ne 0 ] && { echo "WARN capture div=${div} rc=${rc}"; rc_total=1; }
   done
 

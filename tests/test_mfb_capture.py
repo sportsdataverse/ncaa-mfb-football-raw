@@ -143,3 +143,18 @@ def test_bundle_write_leaves_no_tmp(tmp_path) -> None:
     assert capture_contest(_real_fetch, "555", tmp_path, 2026) == "captured"
     raw = tmp_path / "mfb" / "raw" / "2026"
     assert [p.name for p in raw.iterdir()] == ["555.json.gz"]
+
+
+def test_stored_games_do_not_hide_an_outage_from_the_breaker(monkeypatch, tmp_path: Path) -> None:
+    from ncaa_mfb_raw_scrape import mfb_capture
+
+    asked: "list[str]" = []
+
+    def contest(fetch_fn, contest_id, out_dir, academic_year) -> str:
+        asked.append(contest_id)
+        return "skipped" if int(contest_id) % 2 else "failed"
+
+    monkeypatch.setattr(mfb_capture, "capture_contest", contest)
+    with pytest.raises(RuntimeError, match="breaker"):
+        capture_season([str(i) for i in range(1000)], None, tmp_path, 2026, max_consecutive_failures=5)
+    assert len(asked) == 9
