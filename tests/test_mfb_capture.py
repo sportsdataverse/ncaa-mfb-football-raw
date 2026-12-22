@@ -46,6 +46,31 @@ def test_stub_pbp_is_failed_not_written(tmp_path: Path) -> None:
     assert calls == [("contests/222/play_by_play", False), ("contests/222/play_by_play", True)]
 
 
+_NO_PLAYS = (Path(__file__).parent / "fixtures" / "689170_play_by_play_empty.html").read_text(encoding="utf-8")
+
+
+@pytest.mark.parametrize(
+    ("ay", "pbp", "box", "outcome"),
+    [
+        (2014, _NO_PLAYS, _REAL_BOX, "captured"),
+        (2099, _NO_PLAYS, _REAL_BOX, "failed"),  # the plays may still be posted
+        (2014, _NO_PLAYS.rstrip()[:-7], _REAL_BOX, "failed"),  # cut off
+        (2014, _NO_PLAYS.replace(">30<", "><").replace(">41<", "><"), _REAL_BOX, "failed"),  # never played
+        (2014, _NO_PLAYS, None, "failed"),
+    ],
+)
+def test_a_finished_game_without_plays_is_kept_for_its_box_score(tmp_path: Path, ay, pbp, box, outcome) -> None:
+    def fetch(path: str, force: bool = False) -> str:
+        if "play_by_play" in path:
+            return pbp
+        if box is None:
+            raise RuntimeError("denied")
+        return box
+
+    assert capture_contest(fetch, "689170", tmp_path, ay) == outcome
+    assert is_captured("689170", tmp_path, ay) == (outcome == "captured")
+
+
 def test_stale_cached_pbp_recovers_with_forced_refetch(tmp_path: Path) -> None:
     calls: "list[tuple[str, bool]]" = []
 

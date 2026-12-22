@@ -6,7 +6,8 @@ Fetches all game-detail tabs -- ``/contests/{id}/play_by_play`` plus
 ``NcaaFetcher.with_browser`` session) and writes one gzipped JSON bundle per
 contest to ``{out_dir}/mfb/raw/{ay}/{id}.json.gz`` -- the tree stage 03 +
 the sdv-py ``cfb_ncaa_*`` parsers read. ``play_by_play`` is the validity gate;
-the other tabs are best-effort (stored as ``null`` if a fetch fails). Resume is
+the other tabs are best-effort (stored as ``null`` if a fetch fails). A game of a
+finished season whose play-by-play the site never got is kept for its box score. Resume is
 file-exists based (Ctrl-C safe). A consecutive-failure breaker hard-stops a
 ban/challenge storm instead of grinding.
 """
@@ -16,7 +17,7 @@ from __future__ import annotations
 import gzip
 import json
 import os
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Callable, Iterable, Optional
 
@@ -47,13 +48,27 @@ def _looks_real(html: "Optional[str]") -> bool:
     return bool(html) and len(html) >= _MIN_PBP_BYTES and "drives" in html.lower()
 
 
+def _never_got_pbp(html: "Optional[str]", contest_id: "str | int", academic_year: int) -> bool:
+    """A whole page of a finished season: a final score in its header, but no plays.
+
+    During the season such a page may only be waiting for its plays, so it stays a failed capture.
+    """
+    if date.today() < date(academic_year, 2, 1) or not (html or "").rstrip().endswith("</html>"):
+        return False
+    from sportsdataverse.cfb import parse_cfb_ncaa_linescore
+
+    finals = parse_cfb_ncaa_linescore(html, contest_id=str(contest_id)).select("team", "final").unique()
+    return finals.height == 2 and (finals["final"].sum() or 0) > 0
+
+
 def capture_contest(
     fetch_fn: FetchFn, contest_id: "str | int", out_dir: "str | Path", academic_year: int
 ) -> str:
     """Fetch + persist one contest bundle.
 
     Returns ``"skipped"`` (already captured), ``"captured"``, or ``"failed"``
-    (fetch raised, or the pbp page was not real content).
+    (fetch raised, or the pbp page was not real content). A finished season's game without
+    plays is ``"captured"`` with its near-empty pbp page, but only if its box score came too.
     """
     if is_captured(contest_id, out_dir, academic_year):
         return "skipped"
@@ -67,14 +82,15 @@ def capture_contest(
     # re-served from .ncaa_fetch_cache on every later run and fail forever:
     # 2026-09-14, contests 6586107 + 6607050 -- both final, both cached at
     # ~23 KB. One forced re-fetch before calling it failed.
-    forced = False
+    forced = no_plays = False
     if not _looks_real(pbp):
         try:
             pbp = fetch_fn(pbp_path, force=True)
         except Exception:  # noqa: BLE001
             return "failed"
         forced = True
-        if not _looks_real(pbp):
+        no_plays = not _looks_real(pbp)
+        if no_plays and not _never_got_pbp(pbp, contest_id, academic_year):
             return "failed"
     bundle: "dict[str, object]" = {"contest_id": str(contest_id), "play_by_play": pbp}
     for tab in _EXTRA_TABS:  # best-effort; pbp already landed, so a tab miss is null
@@ -85,6 +101,8 @@ def capture_contest(
             bundle[tab] = fetch_fn(tab_path, force=True) if forced else fetch_fn(tab_path)
         except Exception:  # noqa: BLE001
             bundle[tab] = None
+    if no_plays and not bundle["box_score"]:  # nothing worth keeping, and a file would end the retries
+        return "failed"
     bundle["captured_at"] = datetime.now(timezone.utc).isoformat()
     path = bundle_path(contest_id, out_dir, academic_year)
     path.parent.mkdir(parents=True, exist_ok=True)
