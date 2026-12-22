@@ -198,8 +198,15 @@ participation tab** on stats.ncaa.org football pages — `individual_stats`
 
 Requires a US residential transport — datacenter IPs get an instant Akamai
 edge 403. Capture holds ONE browser session (a rapid relaunch storm across
-proxies crashes the patchright driver with EPIPE); sticky session ids are
-re-minted per run by the sdv-py vendor seam.
+proxies crashes the patchright driver with EPIPE); sdv-py moves to an
+unused proxy, or a new session id, after a denial.
+
+**The ceiling is site-wide: 2-4 workers across everything that is running**
+(measured 2026-12-21). stats.ncaa.org allows about 5 new browser sessions a
+minute over all our jobs together, whatever the proxy pool size. At 8 workers
+on 200 separate Decodo IPs, pages per Akamai denial fell from about 20 to 2.5
+within 10 minutes. A nightly run, a backfill and a catch-up share the same
+budget, so count them together.
 
 ## Reports & explainers
 

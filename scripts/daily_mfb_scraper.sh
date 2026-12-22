@@ -40,8 +40,9 @@
 #
 # Single-stream by default: stats.ncaa.org is a hostile host and a normal night
 # has few new contests. MFB_WORKERS=N shards instead -- N separate processes via
-# mfb_run.py --shard i/N, each on a disjoint slice of canary_vendors.toml's 50
-# sticky ports (keep >=2 ports/worker => N <= 25). Serially a refresh is ~16 s
+# mfb_run.py --shard i/N, each on a disjoint slice of canary_vendors.toml's
+# proxies. Keep N <= 4: stats.ncaa.org allows about 5 new sessions a minute over
+# all our jobs together, whatever the pool size (measured 2026-12-21). Serially a refresh is ~16 s
 # a page: 266 team pages plus 6 tabs per new contest, so catching up a missed
 # week is hours (2026-09-14: ~1,500 pages, ~6.6 h at N=1).
 #

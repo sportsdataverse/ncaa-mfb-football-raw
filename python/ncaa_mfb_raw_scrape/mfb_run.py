@@ -5,7 +5,7 @@ relaunch storm). Transport preference order:
 
 1. ``NCAA_VENDOR`` (e.g. ``decodo_patchright``) -- the canary-proven transport
    from ``canary_vendors.toml`` at the repo root (Decodo US sticky residential;
-   sticky session ids re-minted per run). This is what the mbb/wbb sweeps ride.
+   a new exit IP after a denial). This is what the mbb/wbb sweeps ride.
 2. ``MFB_PROXY_POOL`` (comma-separated US residential proxy URLs) driving a
    plain ``NcaaFetcher.with_browser`` session.
 
