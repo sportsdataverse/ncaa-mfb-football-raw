@@ -22,7 +22,9 @@ from __future__ import annotations
 
 import argparse
 import os
+import random
 import sys
+from pathlib import Path
 
 from ncaa_mfb_raw_scrape.mfb_capture import capture_season
 from ncaa_mfb_raw_scrape.mfb_discover import (
@@ -43,7 +45,13 @@ def main(argv: "list[str] | None" = None) -> int:
         default=2026,
         help="ENDING year: 2026 = fall-2025 season",
     )
-    ap.add_argument("--division", type=int, default=11, help="11 = FBS, 12 = FCS")
+    ap.add_argument(
+        "--division",
+        type=int,
+        default=11,
+        help="11 = FBS, 12 = FCS, 2 = D-II, 3 = D-III (2 and 3 only with --out <repo>/d23: "
+        "the published season is every team page under <repo>/mfb)",
+    )
     ap.add_argument("--out", default="..", help="repo root for the mfb/ raw tree")
     ap.add_argument(
         "--max-contests",
@@ -83,6 +91,8 @@ def main(argv: "list[str] | None" = None) -> int:
     )
     args = ap.parse_args(argv)
     shard_i, shard_n = (int(x) for x in args.shard.split("/", 1))
+    if args.division in (2, 3) and (Path(args.out).resolve() / "python").exists():
+        ap.error("D-II/III need their own tree (--out <repo>/d23): everything under <repo>/mfb is published")
     if args.refresh_discovery and shard_n > 1 and not args.skip_games:
         # A sharded refresh walks only its slice of teams, so its contest list
         # is partial; sharding that again for capture would silently drop games.
@@ -100,7 +110,9 @@ def main(argv: "list[str] | None" = None) -> int:
             f"shard {shard_i}/{shard_n}",
             flush=True,
         )
-        fetch = vendor_fetch_fn(args.out, shard_i=shard_i, shard_n=shard_n)
+        # the vendor file is the repo's, also when --out is another tree (D-II/III: <repo>/d23)
+        repo = Path(__file__).resolve().parents[2]
+        fetch = vendor_fetch_fn(repo, shard_i=shard_i, shard_n=shard_n)
     else:
         pool = [p for p in os.environ.get("MFB_PROXY_POOL", "").split(",") if p.strip()]
         if not pool:
@@ -158,6 +170,7 @@ def main(argv: "list[str] | None" = None) -> int:
     if shard_n > 1:
         ids = ids[shard_i::shard_n]
         print(f"shard {shard_i}/{shard_n}: {len(ids)} contests", flush=True)
+    random.shuffle(ids)  # so a run of bad games does not trip the breaker at the same place every time
     stats = capture_season(ids, fetch, args.out, args.academic_year, max_contests=args.max_contests)
     print(f"capture: {stats}", flush=True)
     # non-zero only if nothing captured AND something failed (a real ban), so a

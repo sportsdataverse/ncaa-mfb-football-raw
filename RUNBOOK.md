@@ -13,6 +13,10 @@ combined one-session runner (`scripts/run_mfb_capture.sh`).
 `--academic-year` is the **ENDING** year (2026 = fall-2025 season).
 `--division 11` = FBS, `12` = FCS — run online stages once per division.
 
+D-II (`--division 2`) and D-III (`3`) go in their own tree, always with `--out <repo>/d23` (→ `d23/mfb/...`). The schedule
+master takes every team page under `mfb/schedules/html/{ay}/`, and ncaa-mfb-football-data publishes every game in it, so a
+D-II/III page saved under `mfb/` would be published as FBS/FCS. Nothing parses or publishes `d23/` yet.
+
 ## Stages
 
 | NN | stage | entrypoint | launcher | online? | resumability | typical invocation |

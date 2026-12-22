@@ -285,7 +285,7 @@ def discover_season(
         refresh=refresh and shard_i == 0,
     )[shard_i::shard_n]
     contests: "set[str]" = set()
-    stale = refreshed = 0
+    stale = refreshed = unread = in_a_row = 0
     for i, team_id in enumerate(teams, 1):
         page_path = (
             Path(save_dir)
@@ -298,12 +298,22 @@ def discover_season(
             else None
         )
         again = refresh or (refresh_teams is not None and team_id in refresh_teams)
-        html, fresh = _read_or_fetch(page_path, fetch, f"teams/{team_id}", refresh=again)
+        try:
+            html, fresh = _read_or_fetch(page_path, fetch, f"teams/{team_id}", refresh=again)
+        except Exception as exc:  # noqa: BLE001 - one page the site never gives must not hide the teams after it
+            unread, in_a_row = unread + 1, in_a_row + 1
+            print(f"team page {team_id} not read: {type(exc).__name__}: {exc}", flush=True)
+            if in_a_row >= 3:  # the session or the site, not the page
+                raise
+            continue
+        in_a_row = 0
         refreshed += again
         stale += again and not fresh
         contests.update(parse_contest_ids(html))
         if log_every and i % log_every == 0:
             print(f"team pages {i}/{len(teams)}: {len(contests)} contests", flush=True)
+    if unread:
+        print(f"WARNING: {unread}/{len(teams)} team pages not read, their games may be missing", flush=True)
     if refreshed:
         max_frac = float(os.environ.get("MFB_REFRESH_MAX_STALE_FRAC", "0.5"))
         print(

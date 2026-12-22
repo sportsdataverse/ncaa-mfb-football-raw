@@ -232,3 +232,42 @@ def test_sharded_rosters_walk_disjoint_team_slices(monkeypatch, tmp_path: Path) 
 
     flat = [t for ids in walked for t in ids]
     assert sorted(flat) == sorted(teams)  # every team once, no shard repeats another's
+
+
+def test_proxy_settings_come_from_the_repo_not_from_out(monkeypatch, tmp_path: Path) -> None:
+    from ncaa_mfb_raw_scrape import mfb_run
+
+    roots: "list[Path]" = []
+    monkeypatch.setenv("NCAA_VENDOR", "stub")
+    monkeypatch.setattr(mfb_run, "vendor_fetch_fn", lambda root, **k: roots.append(Path(root)))
+    monkeypatch.setattr(mfb_run, "discover_teams", lambda *a, **k: ["1"])
+    monkeypatch.setattr(mfb_run, "discover_season", lambda *a, **k: [])
+    assert mfb_run.main(["--out", str(tmp_path / "d23"), "--division", "2", "--skip-games"]) == 0
+    assert roots == [Path(__file__).resolve().parents[1]]
+
+
+def test_d2_and_d3_are_refused_in_the_published_tree(capsys) -> None:
+    from ncaa_mfb_raw_scrape import mfb_run
+
+    with pytest.raises(SystemExit):
+        mfb_run.main(["--out", str(Path(__file__).resolve().parents[1]), "--division", "3"])
+    assert "own tree" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize(("bad", "stops"), [({"2"}, False), ({"2", "3", "4"}, True)])
+def test_one_unreadable_team_page_does_not_hide_the_next_teams(monkeypatch, tmp_path: Path, bad, stops) -> None:
+    from ncaa_mfb_raw_scrape import mfb_discover
+
+    monkeypatch.setattr(mfb_discover, "discover_teams", lambda *a, **k: ["1", "2", "3", "4", "5"])
+
+    def fetch(path: str, force: bool = False) -> str:
+        team = path.rsplit("/", 1)[-1]
+        if team in bad:
+            raise RuntimeError("404")
+        return f'<a href="/contests/90{team}/box_score">' + "x" * 60_000
+
+    if stops:
+        with pytest.raises(RuntimeError):
+            mfb_discover.discover_season(2026, 2, fetch_fn=fetch, save_dir=tmp_path)
+    else:
+        assert mfb_discover.discover_season(2026, 2, fetch_fn=fetch, save_dir=tmp_path) == ["901", "903", "904", "905"]
