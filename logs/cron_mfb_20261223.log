@@ -1,0 +1,68 @@
+sdv-py 4df3a3192ae861ebd8f99cab4eaad68a28a45b23
+transport: NCAA_VENDOR=decodo_patchright (canary_vendors.toml)
+[2026-12-23 15:30:02Z] daily mfb start: ay=2027 (fall 2026) max=400 workers=8 discovery=scoreboard
+[2026-12-23 15:30:02Z] div=11 wave A: scoreboard refresh (one process)
+log -> logs/daily_mfb_refresh_d11_20261223_103002.log  (watch: tail -f logs/daily_mfb_refresh_d11_20261223_103002.log)
+transport: NCAA_VENDOR=decodo_patchright (canary_vendors.toml) shard 0/1
+discovered 138 MFB teams (ay=2027 div=11)
+scoreboard: 8 contests, 24 division teams to refresh (last 3 days + yesterday/today)
+team pages 25/138: 279 contests
+team pages 50/138: 512 contests
+team pages 75/138: 700 contests
+team pages 100/138: 826 contests
+team pages 125/138: 895 contests
+refresh: 24/24 team pages re-fetched, 0 fell back to the saved copy
+discovered 916 MFB contests
+rosters 25/138: {'captured': 0, 'skipped': 25, 'failed': 0}
+rosters 50/138: {'captured': 0, 'skipped': 50, 'failed': 0}
+rosters 75/138: {'captured': 0, 'skipped': 75, 'failed': 0}
+rosters 100/138: {'captured': 0, 'skipped': 100, 'failed': 0}
+rosters 125/138: {'captured': 0, 'skipped': 125, 'failed': 0}
+rosters: {'captured': 0, 'skipped': 138, 'failed': 0}
+EXIT=0
+[2026-12-23 15:39:12Z] div=11 wave B: capture x8
+      3 capture: {'captured': 0, 'skipped': 114, 'failed': 0}
+      2 capture: {'captured': 0, 'skipped': 115, 'failed': 0}
+      1 capture: {'captured': 1, 'skipped': 113, 'failed': 0}
+      2 capture: {'captured': 1, 'skipped': 114, 'failed': 0}
+      8 discovered 916 MFB contests
+[2026-12-23 15:43:15Z] div=12 wave A: scoreboard refresh (one process)
+log -> logs/daily_mfb_refresh_d12_20261223_104315.log  (watch: tail -f logs/daily_mfb_refresh_d12_20261223_104315.log)
+transport: NCAA_VENDOR=decodo_patchright (canary_vendors.toml) shard 0/1
+discovered 128 MFB teams (ay=2027 div=12)
+scoreboard: 2 contests, 4 division teams to refresh (last 3 days + yesterday/today)
+team pages 25/128: 272 contests
+team pages 50/128: 500 contests
+team pages 75/128: 682 contests
+team pages 100/128: 805 contests
+team pages 125/128: 868 contests
+refresh: 4/4 team pages re-fetched, 0 fell back to the saved copy
+discovered 871 MFB contests
+rosters 25/128: {'captured': 0, 'skipped': 25, 'failed': 0}
+rosters 50/128: {'captured': 0, 'skipped': 50, 'failed': 0}
+rosters 75/128: {'captured': 0, 'skipped': 75, 'failed': 0}
+rosters 100/128: {'captured': 0, 'skipped': 100, 'failed': 0}
+rosters 125/128: {'captured': 0, 'skipped': 125, 'failed': 0}
+rosters: {'captured': 0, 'skipped': 128, 'failed': 0}
+EXIT=0
+[2026-12-23 15:47:28Z] div=12 wave B: capture x8
+      1 capture: {'captured': 0, 'skipped': 108, 'failed': 0}
+      7 capture: {'captured': 0, 'skipped': 109, 'failed': 0}
+      8 discovered 871 MFB contests
+log -> logs/daily_mfb_datasets_20261223_104739.log  (watch: tail -f logs/daily_mfb_datasets_20261223_104739.log)
+teams: 266
+rosters: 29386 players, 266 teams
+schedule master: 3276 team-games, 1660 unique contests
+EXIT=0
+log -> logs/daily_mfb_xwalk_20261223_104819.log  (watch: tail -f logs/daily_mfb_xwalk_20261223_104819.log)
+ay2027: 1632/1660 matched  [{'match_method': 'exact', 'len': 215}, {'match_method': 'score_window', 'len': 221}, {'match_method': 'single_team', 'len': 58}, {'match_method': 'unordered_pair', 'len': 2}, {'match_method': 'score_exact', 'len': 1102}, {'match_method': 'date_window', 'len': 23}, {'match_method': 'score_pair', 'len': 11}]
+EXIT=0
+sdv-py 4df3a3192ae861ebd8f99cab4eaad68a28a45b23
+offline stage: no proxy / transport needed
+log -> logs/player_xwalk_20261223_104825.log  (watch: tail -f logs/player_xwalk_20261223_104825.log)
+mfb 2027: players=29386 matched=25698 (87.45%) name_jersey=24697 name=365 last_jersey=557 jaro_winkler=79 no_espn_team=975 no_espn_players=2641 ambiguous=2 no_candidate=70
+EXIT=0
+log -> logs/daily_mfb_parse_20261223_104843.log  (watch: tail -f logs/daily_mfb_parse_20261223_104843.log)
+ay2027: {'skipped': 1657, 'parsed': 3}
+EXIT=0
+[2026-12-23 15:48:49Z] daily mfb stages done (rc_total=0)
