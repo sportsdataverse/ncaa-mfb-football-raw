@@ -1,0 +1,66 @@
+sdv-py 4df3a3192ae861ebd8f99cab4eaad68a28a45b23
+transport: NCAA_VENDOR=decodo_patchright (canary_vendors.toml)
+[2026-12-24 15:30:05Z] daily mfb start: ay=2027 (fall 2026) max=400 workers=8 discovery=scoreboard
+[2026-12-24 15:30:05Z] div=11 wave A: scoreboard refresh (one process)
+log -> logs/daily_mfb_refresh_d11_20261224_103005.log  (watch: tail -f logs/daily_mfb_refresh_d11_20261224_103005.log)
+transport: NCAA_VENDOR=decodo_patchright (canary_vendors.toml) shard 0/1
+discovered 138 MFB teams (ay=2027 div=11)
+scoreboard: 9 contests, 22 division teams to refresh (last 3 days + yesterday/today)
+team pages 25/138: 280 contests
+team pages 50/138: 514 contests
+team pages 75/138: 703 contests
+team pages 100/138: 830 contests
+team pages 125/138: 899 contests
+refresh: 22/22 team pages re-fetched, 0 fell back to the saved copy
+discovered 920 MFB contests
+rosters 25/138: {'captured': 0, 'skipped': 25, 'failed': 0}
+rosters 50/138: {'captured': 0, 'skipped': 50, 'failed': 0}
+rosters 75/138: {'captured': 0, 'skipped': 75, 'failed': 0}
+rosters 100/138: {'captured': 0, 'skipped': 100, 'failed': 0}
+rosters 125/138: {'captured': 0, 'skipped': 125, 'failed': 0}
+rosters: {'captured': 0, 'skipped': 138, 'failed': 0}
+EXIT=0
+[2026-12-24 15:39:22Z] div=11 wave B: capture x8
+      5 capture: {'captured': 0, 'skipped': 115, 'failed': 0}
+      2 capture: {'captured': 1, 'skipped': 114, 'failed': 0}
+      1 capture: {'captured': 2, 'skipped': 113, 'failed': 0}
+      8 discovered 920 MFB contests
+[2026-12-24 15:43:52Z] div=12 wave A: scoreboard refresh (one process)
+log -> logs/daily_mfb_refresh_d12_20261224_104352.log  (watch: tail -f logs/daily_mfb_refresh_d12_20261224_104352.log)
+transport: NCAA_VENDOR=decodo_patchright (canary_vendors.toml) shard 0/1
+discovered 128 MFB teams (ay=2027 div=12)
+scoreboard: 0 contests, 0 division teams to refresh (last 3 days + yesterday/today)
+team pages 25/128: 272 contests
+team pages 50/128: 500 contests
+team pages 75/128: 682 contests
+team pages 100/128: 805 contests
+team pages 125/128: 868 contests
+discovered 871 MFB contests
+rosters 25/128: {'captured': 0, 'skipped': 25, 'failed': 0}
+rosters 50/128: {'captured': 0, 'skipped': 50, 'failed': 0}
+rosters 75/128: {'captured': 0, 'skipped': 75, 'failed': 0}
+rosters 100/128: {'captured': 0, 'skipped': 100, 'failed': 0}
+rosters 125/128: {'captured': 0, 'skipped': 125, 'failed': 0}
+rosters: {'captured': 0, 'skipped': 128, 'failed': 0}
+EXIT=0
+[2026-12-24 15:45:14Z] div=12 wave B: capture x8
+      1 capture: {'captured': 0, 'skipped': 108, 'failed': 0}
+      7 capture: {'captured': 0, 'skipped': 109, 'failed': 0}
+      8 discovered 871 MFB contests
+log -> logs/daily_mfb_datasets_20261224_104538.log  (watch: tail -f logs/daily_mfb_datasets_20261224_104538.log)
+teams: 266
+rosters: 29386 players, 266 teams
+schedule master: 3279 team-games, 1664 unique contests
+EXIT=0
+log -> logs/daily_mfb_xwalk_20261224_104635.log  (watch: tail -f logs/daily_mfb_xwalk_20261224_104635.log)
+ay2027: 1636/1664 matched  [{'match_method': 'score_pair', 'len': 12}, {'match_method': 'score_exact', 'len': 1103}, {'match_method': 'score_window', 'len': 223}, {'match_method': 'unordered_pair', 'len': 2}, {'match_method': 'exact', 'len': 215}, {'match_method': 'date_window', 'len': 23}, {'match_method': 'single_team', 'len': 58}]
+EXIT=0
+sdv-py 4df3a3192ae861ebd8f99cab4eaad68a28a45b23
+offline stage: no proxy / transport needed
+log -> logs/player_xwalk_20261224_104642.log  (watch: tail -f logs/player_xwalk_20261224_104642.log)
+mfb 2027: players=29386 matched=25698 (87.45%) name_jersey=24697 name=365 last_jersey=557 jaro_winkler=79 no_espn_team=975 no_espn_players=2641 ambiguous=2 no_candidate=70
+EXIT=0
+log -> logs/daily_mfb_parse_20261224_104653.log  (watch: tail -f logs/daily_mfb_parse_20261224_104653.log)
+ay2027: {'skipped': 1660, 'parsed': 4}
+EXIT=0
+[2026-12-24 15:47:09Z] daily mfb stages done (rc_total=0)
