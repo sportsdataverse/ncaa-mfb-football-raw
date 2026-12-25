@@ -122,7 +122,7 @@ done
 bash scripts/run_05_datasets.sh --academic-year 2026
 bash scripts/run_06_xwalk.sh --academic-year 2026
 bash scripts/run_07_player_xwalk.sh --seasons 2026
-bash scripts/run_03_parse.sh --academic-year 2026     # last, so it can add the ESPN game ids
+bash scripts/run_03_parse.sh --academic-year 2026 --force   # last, and again for every game, to add the ESPN game ids
 ```
 
 Pages already saved are skipped, so any stage can be run again after it stops. [RUNBOOK.md](RUNBOOK.md) has the flags
