@@ -15,7 +15,10 @@ BOOTSTRAPS one:
    than one game on either side, so ambiguity lands on NULL, never a guess.
 2. team map -- from the score-matched games, vote ``ncaa_team_id ->
    espn_team_id`` per side; a mapping needs >= 2 co-occurrences and >= 90%
-   agreement to be believed.
+   agreement to be believed. ESPN's list also holds the lower divisions, so two
+   different games of one day can share a score: a score match whose teams the
+   map contradicts is dropped, and the vote repeated, until none is left. The
+   dropped contests go on to the id tiers.
 3. id tiers -- the twins' four tiers (exact / date_window / unordered_pair /
    single_team) on the still-unmatched contests, using the voted team map.
 
@@ -227,10 +230,23 @@ def _apply_tier(
     return matched, still
 
 
-def _vote_team_map(matched: pl.DataFrame, espn: pl.DataFrame) -> "dict[str, str]":
-    """ncaa_team_id -> espn_team_id by per-side majority vote over score-matched games."""
+def _team_votes(matched: pl.DataFrame, espn: pl.DataFrame) -> pl.DataFrame:
+    """Each NCAA team's leading ESPN id over the score-matched games: ``ncaa, espn, n, total``.
+
+    A neutral-site game can have home and away the other way round on ESPN; the score says which side is which.
+    """
+    flipped = pl.col("home_points") != pl.col("espn_home_points")
     joined = matched.join(
-        espn.select("espn_game_id", "espn_home_id", "espn_away_id"), on="espn_game_id"
+        espn.select(
+            "espn_game_id",
+            "espn_home_id",
+            "espn_away_id",
+            pl.col("home_points").alias("espn_home_points"),
+        ),
+        on="espn_game_id",
+    ).with_columns(
+        pl.when(flipped).then("espn_away_id").otherwise("espn_home_id").alias("espn_home_id"),
+        pl.when(flipped).then("espn_home_id").otherwise("espn_away_id").alias("espn_away_id"),
     )
     pairs = pl.concat(
         [
@@ -244,22 +260,56 @@ def _vote_team_map(matched: pl.DataFrame, espn: pl.DataFrame) -> "dict[str, str]
             ),
         ]
     ).drop_nulls()
-    votes = (
+    return (
         pairs.group_by("ncaa", "espn")
         .agg(pl.len().alias("n"))
         .with_columns(
             pl.col("n").sum().over("ncaa").alias("total"),
             pl.col("n").rank("dense", descending=True).over("ncaa").alias("rank"),
         )
-        .filter(
-            (pl.col("rank") == 1)
-            & (pl.col("n") >= 2)
-            & (pl.col("n") / pl.col("total") >= 0.9)
+        .filter(pl.col("rank") == 1)
+        .drop("rank")
+    )
+
+
+def _as_map(votes: pl.DataFrame, min_votes: int, min_share: float) -> "dict[str, str]":
+    """``ncaa -> espn`` for the teams whose leading id has that many votes and that share of them."""
+    kept = votes.filter(
+        (pl.col("n") >= min_votes) & (pl.col("n") / pl.col("total") >= min_share)
+    )
+    return dict(kept.select("ncaa", "espn").iter_rows())
+
+
+def _drop_contradicted(matched: pl.DataFrame, espn: pl.DataFrame):
+    """``(score matches the team map agrees with, team map)``.
+
+    A game whose score equals another game's of that day is matched to the wrong one, and its two votes can
+    cost a team its place in the map. Each pass drops the matches in which a mapped team isn't playing, and
+    those in which neither team is playing going by the id most of its own games have (3 votes or more).
+    """
+
+    def absent(side: str, ids: "dict[str, str]") -> pl.Expr:
+        known = pl.col(side).replace_strict(ids, default=None, return_dtype=pl.Utf8)
+        return (known.ne(pl.col("espn_home_id")) & known.ne(pl.col("espn_away_id"))).fill_null(False)
+
+    while True:
+        votes = _team_votes(matched, espn)
+        team_map = _as_map(votes, min_votes=2, min_share=0.9)
+        leading = _as_map(votes, min_votes=3, min_share=0.51)
+        kept = (
+            matched.join(
+                espn.select("espn_game_id", "espn_home_id", "espn_away_id"), on="espn_game_id"
+            )
+            .filter(
+                ~absent("ncaa_home_id", team_map)
+                & ~absent("ncaa_away_id", team_map)
+                & ~(absent("ncaa_home_id", leading) & absent("ncaa_away_id", leading))
+            )
+            .select(matched.columns)
         )
-    )
-    return dict(
-        zip(votes.get_column("ncaa").to_list(), votes.get_column("espn").to_list())
-    )
+        if kept.height == matched.height:
+            return matched, team_map
+        matched = kept
 
 
 def build_season_xwalk(
@@ -318,11 +368,14 @@ def build_season_xwalk(
         (score_lo, score_hi),
     )
 
-    # --- pass 2: vote the team map from what pass 1 matched -----------------
-    score_matched = (
-        pl.concat(matched).join(ncaa, on="contest_id") if matched else pl.DataFrame()
-    )
-    team_map = _vote_team_map(score_matched, espn) if score_matched.height else {}
+    # --- pass 2: vote the team map, dropping the score matches it contradicts -
+    team_map: "dict[str, str]" = {}
+    if matched:
+        score_matched, team_map = _drop_contradicted(
+            pl.concat(matched).join(ncaa, on="contest_id"), espn
+        )
+        matched = [score_matched.select("contest_id", "espn_game_id", "match_method")]
+        pending = ncaa.join(score_matched, on="contest_id", how="anti")
 
     # --- pass 3: the twins' id tiers, using the voted map --------------------
     if team_map and pending.height:
