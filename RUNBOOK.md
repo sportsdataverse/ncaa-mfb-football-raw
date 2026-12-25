@@ -23,7 +23,6 @@ D-II/III page saved under `mfb/` would be published as FBS/FCS. Nothing parses o
 | --- | --- | --- | --- | --- | --- | --- |
 | 01 | discovery: team list + team pages → contest_ids | `python/ncaa_mfb_01_schedules_scrape.py` | `scripts/run_01_schedules.sh` | online (≈1 page/team) | persisted `mfb/teams/html/`, `mfb/schedules/html/{ay}/` re-read, not re-fetched — **completed seasons only**. An in-progress season needs `--refresh-discovery` (team pages only link played games; the daily driver passes it) | `NCAA_VENDOR=decodo_patchright ./scripts/run_01_schedules.sh --academic-year 2026 --division 11` |
 | 02 | games: 6-tab bundle per contest → `mfb/raw/{ay}/{contest_id}.json.gz` | `python/ncaa_mfb_02_games_scrape.py` | `scripts/run_02_games.sh` | online (3–6 pages/game) | captured contests skipped; ban ⇒ rc=1 hard-stop, re-run resumes; chunk `--max-contests`, fan out `--shard i/N` (one process each) | `NCAA_VENDOR=decodo_patchright ./scripts/run_02_games.sh --academic-year 2026 --division 11 --max-contests 200` |
-| 03 | *(hole — parse lives in sdv-py, runs in 05)* | — | — | — | — | — |
 | 03 | parse: raw bundles → parsed + enriched per-game JSON `mfb/json/{contest_id}.json.gz` (espn_game_id, teams block) | `python/ncaa_mfb_03_games_parse.py` | `scripts/run_03_parse.sh` | **offline** | outputs skipped unless `--force`; run stage 06 first for enrichment | `./scripts/run_03_parse.sh --academic-year 2026 --workers 8` |
 | 04 | rosters: `teams/{id}/roster` → `mfb/rosters/html/{ay}/` | `python/ncaa_mfb_04_rosters_scrape.py` | `scripts/run_04_rosters.sh` | online (≈1 page/team) | teams with roster html skipped | `NCAA_VENDOR=decodo_patchright ./scripts/run_04_rosters.sh --academic-year 2026 --division 11` |
 | 05 | datasets: HTML → `mfb/{teams,rosters,schedules}/parquet/` reference frames (game datasets build in `ncaa-mfb-football-data`) | `python/ncaa_mfb_05_datasets_build.py` | `scripts/run_05_datasets.sh` | **offline** (no proxy) | pure function of the tree; re-run overwrites; NOT sharded (one file per kind) | `./scripts/run_05_datasets.sh --academic-year 2026` |
@@ -80,7 +79,7 @@ Resumable at every level: re-running any stage for a season that is already
 complete fetches nothing (01/04 re-read persisted html, 02 skips captured
 bundles) and exits 0. Pace rules (stats.ncaa.org is a hostile host — US
 residential transport required, ban = hard stop, cool down before re-run) live
-in README.md "Runtime" and `docs/DESIGN.md`.
+in `docs/CAPTURE.md`.
 
 ## Tests
 
