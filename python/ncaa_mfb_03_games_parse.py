@@ -14,8 +14,11 @@ Payload (one game)::
       "teams": [ {team, home_away, ncaa_team_id, espn_team_id, final} x2 ],
       "pbp": [...], "drives": [...], "linescore": [...],
       "scoring_summary": [...], "team_stats": [...], "officials": [...],
-      "player_stats": {category: [...]}
+      "player_stats": {category: [...]},
+      "player_defense": [...]                         # counted from the play text
     }
+
+Files written before a table was added lack its key: re-parse them with ``--force``.
 
 Enrichment is a pure offline read of ``mfb/xwalk/`` (stage 06) -- run that
 first. Gzipped (unlike the plain-json twins) deliberately: the hoops trees
@@ -83,6 +86,7 @@ def parse_contest(
     if not raw.exists():
         return cid, "missing_raw"
     from sportsdataverse.cfb import (
+        cfb_ncaa_player_defense,
         parse_cfb_ncaa_drives,
         parse_cfb_ncaa_linescore,
         parse_cfb_ncaa_officials,
@@ -100,6 +104,7 @@ def parse_contest(
             bundle = json.load(fh)
         pbp_html = bundle.get("play_by_play") or ""
         box_html = bundle.get("box_score") or ""
+        pbp = parse_cfb_ncaa_pbp(pbp_html, contest_id=cid)
         linescore = parse_cfb_ncaa_linescore(box_html, contest_id=cid).to_dicts()
         payload = {
             "contest_id": cid,
@@ -109,7 +114,7 @@ def parse_contest(
             "teams": _teams_block(
                 linescore, ncaa_ids.get(cid, {}), team_map, game_index.get(cid)
             ),
-            "pbp": parse_cfb_ncaa_pbp(pbp_html, contest_id=cid).to_dicts(),
+            "pbp": pbp.to_dicts(),
             # per-drive running-score checkpoints from the pbp page's h5 drive
             # titles -- the one to_cfbfastr input not derivable from the other
             # frames, so downstream (-data) never needs the raw HTML.
@@ -133,6 +138,7 @@ def parse_contest(
                     bundle.get("individual_stats") or "", contest_id=cid
                 ).items()
             },
+            "player_defense": cfb_ncaa_player_defense(pbp).to_dicts(),
         }
         out.parent.mkdir(parents=True, exist_ok=True)
         tmp = out.with_suffix(".tmp")
