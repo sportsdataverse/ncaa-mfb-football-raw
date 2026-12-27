@@ -26,7 +26,7 @@ D-II/III page saved under `mfb/` would be published as FBS/FCS. Nothing parses o
 | 03 | parse: raw bundles → parsed + enriched per-game JSON `mfb/json/{contest_id}.json.gz` (espn_game_id, teams block, defensive stats per player from the play text) | `python/ncaa_mfb_03_games_parse.py` | `scripts/run_03_parse.sh` | **offline** | outputs skipped unless `--force`; run stage 06 first for enrichment | `./scripts/run_03_parse.sh --academic-year 2026 --workers 8` |
 | 04 | rosters: `teams/{id}/roster` → `mfb/rosters/html/{ay}/` | `python/ncaa_mfb_04_rosters_scrape.py` | `scripts/run_04_rosters.sh` | online (≈1 page/team) | teams with roster html skipped | `NCAA_VENDOR=decodo_patchright ./scripts/run_04_rosters.sh --academic-year 2026 --division 11` |
 | 05 | datasets: HTML → `mfb/{teams,rosters,schedules}/parquet/` reference frames (game datasets build in `ncaa-mfb-football-data`) | `python/ncaa_mfb_05_datasets_build.py` | `scripts/run_05_datasets.sh` | **offline** (no proxy) | pure function of the tree; re-run overwrites; NOT sharded (one file per kind) | `./scripts/run_05_datasets.sh --academic-year 2026` |
-| 06 | xwalk: NCAA↔ESPN game crosswalk → `mfb/xwalk/espn_game_id/{ay}.json` (+ voted team map) | `python/ncaa_mfb_06_xwalk_build.py` | `scripts/run_06_xwalk.sh` | offline + one `load_cfb_schedule` release read per season | re-run overwrites | `./scripts/run_06_xwalk.sh --academic-year 2026` |
+| 06 | xwalk: NCAA↔ESPN game crosswalk → `mfb/xwalk/espn_game_id/{ay}.json` (+ voted team map) | `python/ncaa_mfb_06_xwalk_build.py` | `scripts/run_06_xwalk.sh` | offline + one `load_cfb_schedule` release read per season; `--fetch-gaps` also reads ESPN's daily scoreboards | re-run overwrites | `./scripts/run_06_xwalk.sh --academic-year 2026` |
 | 07 | player xwalk (J6): NCAA player ↔ ESPN athlete → `mfb/xwalk/espn_athlete_id/{ay}.json` (name+jersey → name → last+jersey → mutually-unique Jaro-Winkler; ties unmatched) | `python/ncaa_mfb_07_player_xwalk_build.py` | `scripts/run_07_player_xwalk.sh` | offline + ESPN game-roster release reads | re-run overwrites | `./scripts/run_07_player_xwalk.sh --seasons 2026` |
 | — | full historical backfill orchestrator (01+04+02+05 per season, newest→oldest, commits per stage) | — | `scripts/run_backfill_all.sh` | online | every stage resumable | `NCAA_VENDOR=decodo_patchright ./scripts/run_backfill_all.sh 2026 2014` |
 | — | combined runner (01 + 04 + 02 in one browser session) | `python/ncaa_mfb_raw_scrape/mfb_run.py` | `scripts/run_mfb_capture.sh` | online | as above | `NCAA_VENDOR=decodo_patchright ./scripts/run_mfb_capture.sh --academic-year 2026 --rosters --max-contests 20` |
@@ -59,6 +59,19 @@ done
 
 Watch any stage live: `tail -f logs/<schedules|games|rosters|datasets>_<ts>.log`
 (the path is printed at start). Completion: grep `EXIT=` in the log.
+
+### A game with no ESPN id
+
+Stage 06 leaves `espn_game_id` empty when it can't tell which ESPN game it is, or when the schedule release it
+reads doesn't hold the game. `./scripts/run_06_xwalk.sh --academic-year 2026 --fetch-gaps` looks those contests up on
+ESPN's scoreboards (FBS, FCS, Divisions II and III) and keeps the games it finds in
+`mfb/xwalk/espn_schedule_gaps.json`; later runs read that file. Two of its games were added by hand, because the
+scoreboards don't settle them: Prairie View at Southern (2015) is only on the teams' ESPN schedules, and ESPN lists
+the 2013 SWAC championship twice (333412296 is the page with the plays).
+
+Two listings stay empty on purpose: the site has two of Florida State's 2020 games twice, and only the copy with the
+plays gets the id. So do seven 2013 games that were never saved. A filled id reaches the game files and the
+releases when stage 03 reads the season again (`--force`) and the data repo publishes it.
 
 ## Backfill
 

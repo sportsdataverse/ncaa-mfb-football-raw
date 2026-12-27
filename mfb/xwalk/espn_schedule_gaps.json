@@ -1,0 +1,874 @@
+{
+"2014": [
+{
+"espn_game_id": "332432011",
+"game_date": "2013-08-31",
+"espn_home_id": "2011",
+"espn_away_id": "55",
+"home_points": 22,
+"away_points": 24
+},
+{
+"espn_game_id": "332432016",
+"game_date": "2013-08-31",
+"espn_home_id": "2016",
+"espn_away_id": "2206",
+"home_points": 63,
+"away_points": 12
+},
+{
+"espn_game_id": "332432640",
+"game_date": "2013-09-01",
+"espn_home_id": "2640",
+"espn_away_id": "2504",
+"home_points": 13,
+"away_points": 37
+},
+{
+"espn_game_id": "332432755",
+"game_date": "2013-08-31",
+"espn_home_id": "2755",
+"espn_away_id": "2010",
+"home_points": 9,
+"away_points": 23
+},
+{
+"espn_game_id": "332500093",
+"game_date": "2013-09-07",
+"espn_home_id": "93",
+"espn_away_id": "2098",
+"home_points": 83,
+"away_points": 14
+},
+{
+"espn_game_id": "332570055",
+"game_date": "2013-09-15",
+"espn_home_id": "55",
+"espn_away_id": "2453",
+"home_points": 24,
+"away_points": 21
+},
+{
+"espn_game_id": "332642635",
+"game_date": "2013-09-22",
+"espn_home_id": "2635",
+"espn_away_id": "2634",
+"home_points": 21,
+"away_points": 41
+},
+{
+"espn_game_id": "332710055",
+"game_date": "2013-09-28",
+"espn_home_id": "55",
+"espn_away_id": "93",
+"home_points": 34,
+"away_points": 35
+},
+{
+"espn_game_id": "332712197",
+"game_date": "2013-09-28",
+"espn_home_id": "2197",
+"espn_away_id": "2198",
+"home_points": 42,
+"away_points": 7
+},
+{
+"espn_game_id": "332712546",
+"game_date": "2013-09-28",
+"espn_home_id": "2546",
+"espn_away_id": "2630",
+"home_points": 7,
+"away_points": 17
+},
+{
+"espn_game_id": "332712634",
+"game_date": "2013-09-28",
+"espn_home_id": "2634",
+"espn_away_id": "2119",
+"home_points": 73,
+"away_points": 6
+},
+{
+"espn_game_id": "332780093",
+"game_date": "2013-10-05",
+"espn_home_id": "93",
+"espn_away_id": "2635",
+"home_points": 35,
+"away_points": 24
+},
+{
+"espn_game_id": "332782198",
+"game_date": "2013-10-05",
+"espn_home_id": "2198",
+"espn_away_id": "2046",
+"home_points": 38,
+"away_points": 3
+},
+{
+"espn_game_id": "332782630",
+"game_date": "2013-10-05",
+"espn_home_id": "2630",
+"espn_away_id": "55",
+"home_points": 27,
+"away_points": 41
+},
+{
+"espn_game_id": "332782634",
+"game_date": "2013-10-05",
+"espn_home_id": "2634",
+"espn_away_id": "2546",
+"home_points": 40,
+"away_points": 16
+},
+{
+"espn_game_id": "332832046",
+"game_date": "2013-10-11",
+"espn_home_id": "2046",
+"espn_away_id": "2197",
+"home_points": 7,
+"away_points": 63
+},
+{
+"espn_game_id": "332832635",
+"game_date": "2013-10-11",
+"espn_home_id": "2635",
+"espn_away_id": "2630",
+"home_points": 17,
+"away_points": 28
+},
+{
+"espn_game_id": "332850055",
+"game_date": "2013-10-12",
+"espn_home_id": "55",
+"espn_away_id": "2634",
+"home_points": 15,
+"away_points": 31
+},
+{
+"espn_game_id": "332852546",
+"game_date": "2013-10-12",
+"espn_home_id": "2546",
+"espn_away_id": "93",
+"home_points": 37,
+"away_points": 34
+},
+{
+"espn_game_id": "332920093",
+"game_date": "2013-10-19",
+"espn_home_id": "93",
+"espn_away_id": "2046",
+"home_points": 31,
+"away_points": 3
+},
+{
+"espn_game_id": "332922197",
+"game_date": "2013-10-19",
+"espn_home_id": "2197",
+"espn_away_id": "2546",
+"home_points": 55,
+"away_points": 33
+},
+{
+"espn_game_id": "332922198",
+"game_date": "2013-10-19",
+"espn_home_id": "2198",
+"espn_away_id": "2635",
+"home_points": 24,
+"away_points": 10
+},
+{
+"espn_game_id": "332922630",
+"game_date": "2013-10-19",
+"espn_home_id": "2630",
+"espn_away_id": "2634",
+"home_points": 15,
+"away_points": 29
+},
+{
+"espn_game_id": "332992046",
+"game_date": "2013-10-26",
+"espn_home_id": "2046",
+"espn_away_id": "2630",
+"home_points": 14,
+"away_points": 38
+},
+{
+"espn_game_id": "332992546",
+"game_date": "2013-10-26",
+"espn_home_id": "2546",
+"espn_away_id": "2198",
+"home_points": 7,
+"away_points": 31
+},
+{
+"espn_game_id": "332992634",
+"game_date": "2013-10-26",
+"espn_home_id": "2634",
+"espn_away_id": "2197",
+"home_points": 16,
+"away_points": 34
+},
+{
+"espn_game_id": "332992635",
+"game_date": "2013-10-26",
+"espn_home_id": "2635",
+"espn_away_id": "55",
+"home_points": 14,
+"away_points": 34
+},
+{
+"espn_game_id": "333062046",
+"game_date": "2013-11-02",
+"espn_home_id": "2046",
+"espn_away_id": "55",
+"home_points": 10,
+"away_points": 42
+},
+{
+"espn_game_id": "333062197",
+"game_date": "2013-11-02",
+"espn_home_id": "2197",
+"espn_away_id": "2635",
+"home_points": 56,
+"away_points": 21
+},
+{
+"espn_game_id": "333062198",
+"game_date": "2013-11-02",
+"espn_home_id": "2198",
+"espn_away_id": "2634",
+"home_points": 44,
+"away_points": 0
+},
+{
+"espn_game_id": "333062546",
+"game_date": "2013-11-02",
+"espn_home_id": "2546",
+"espn_away_id": "2666",
+"home_points": 37,
+"away_points": 35
+},
+{
+"espn_game_id": "333062630",
+"game_date": "2013-11-02",
+"espn_home_id": "2630",
+"espn_away_id": "93",
+"home_points": 45,
+"away_points": 17
+},
+{
+"espn_game_id": "333130055",
+"game_date": "2013-11-09",
+"espn_home_id": "55",
+"espn_away_id": "2198",
+"home_points": 68,
+"away_points": 10
+},
+{
+"espn_game_id": "333130093",
+"game_date": "2013-11-09",
+"espn_home_id": "93",
+"espn_away_id": "2197",
+"home_points": 17,
+"away_points": 37
+},
+{
+"espn_game_id": "333132115",
+"game_date": "2013-11-09",
+"espn_home_id": "2115",
+"espn_away_id": "2523",
+"home_points": 21,
+"away_points": 54
+},
+{
+"espn_game_id": "333132529",
+"game_date": "2013-11-09",
+"espn_home_id": "2529",
+"espn_away_id": "2184",
+"home_points": 10,
+"away_points": 0
+},
+{
+"espn_game_id": "333132546",
+"game_date": "2013-11-09",
+"espn_home_id": "2546",
+"espn_away_id": "2635",
+"home_points": 16,
+"away_points": 41
+},
+{
+"espn_game_id": "333132634",
+"game_date": "2013-11-09",
+"espn_home_id": "2634",
+"espn_away_id": "2046",
+"home_points": 31,
+"away_points": 6
+},
+{
+"espn_game_id": "333132803",
+"game_date": "2013-11-09",
+"espn_home_id": "2803",
+"espn_away_id": "2598",
+"home_points": 20,
+"away_points": 23
+},
+{
+"espn_game_id": "333202046",
+"game_date": "2013-11-16",
+"espn_home_id": "2046",
+"espn_away_id": "2546",
+"home_points": 34,
+"away_points": 36
+},
+{
+"espn_game_id": "333202184",
+"game_date": "2013-11-16",
+"espn_home_id": "2184",
+"espn_away_id": "2115",
+"home_points": 24,
+"away_points": 21
+},
+{
+"espn_game_id": "333202197",
+"game_date": "2013-11-16",
+"espn_home_id": "2197",
+"espn_away_id": "55",
+"home_points": 52,
+"away_points": 14
+},
+{
+"espn_game_id": "333202198",
+"game_date": "2013-11-16",
+"espn_home_id": "2198",
+"espn_away_id": "2630",
+"home_points": 7,
+"away_points": 16
+},
+{
+"espn_game_id": "333202523",
+"game_date": "2013-11-16",
+"espn_home_id": "2523",
+"espn_away_id": "2529",
+"home_points": 25,
+"away_points": 42
+},
+{
+"espn_game_id": "333202598",
+"game_date": "2013-11-16",
+"espn_home_id": "2598",
+"espn_away_id": "2681",
+"home_points": 7,
+"away_points": 10
+},
+{
+"espn_game_id": "333202634",
+"game_date": "2013-11-16",
+"espn_home_id": "2634",
+"espn_away_id": "93",
+"home_points": 17,
+"away_points": 10
+},
+{
+"espn_game_id": "333270055",
+"game_date": "2013-11-23",
+"espn_home_id": "55",
+"espn_away_id": "2546",
+"home_points": 42,
+"away_points": 34
+},
+{
+"espn_game_id": "333270093",
+"game_date": "2013-11-23",
+"espn_home_id": "93",
+"espn_away_id": "2198",
+"home_points": 34,
+"away_points": 27
+},
+{
+"espn_game_id": "333272630",
+"game_date": "2013-11-23",
+"espn_home_id": "2630",
+"espn_away_id": "2197",
+"home_points": 22,
+"away_points": 70
+},
+{
+"espn_game_id": "333272635",
+"game_date": "2013-11-23",
+"espn_home_id": "2635",
+"espn_away_id": "2046",
+"home_points": 34,
+"away_points": 0
+},
+{
+"espn_game_id": "333410119",
+"game_date": "2013-12-07",
+"espn_home_id": "119",
+"espn_away_id": "2230",
+"home_points": 48,
+"away_points": 28
+},
+{
+"espn_game_id": "333410149",
+"game_date": "2013-12-07",
+"espn_home_id": "149",
+"espn_away_id": "324",
+"home_points": 35,
+"away_points": 42
+},
+{
+"espn_game_id": "333410311",
+"game_date": "2013-12-07",
+"espn_home_id": "311",
+"espn_away_id": "160",
+"home_points": 27,
+"away_points": 41
+},
+{
+"espn_game_id": "333410331",
+"game_date": "2013-12-07",
+"espn_home_id": "331",
+"espn_away_id": "2571",
+"home_points": 41,
+"away_points": 17
+},
+{
+"espn_game_id": "333412197",
+"game_date": "2013-12-07",
+"espn_home_id": "2197",
+"espn_away_id": "2634",
+"home_points": 51,
+"away_points": 10
+},
+{
+"espn_game_id": "333412296",
+"game_date": "2013-12-07",
+"espn_home_id": "2296",
+"espn_away_id": "2582",
+"home_points": 27,
+"away_points": 34
+},
+{
+"espn_game_id": "333412377",
+"game_date": "2013-12-08",
+"espn_home_id": "2377",
+"espn_away_id": "55",
+"home_points": 10,
+"away_points": 31
+},
+{
+"espn_game_id": "333412449",
+"game_date": "2013-12-07",
+"espn_home_id": "2449",
+"espn_away_id": "231",
+"home_points": 38,
+"away_points": 7
+},
+{
+"espn_game_id": "333412545",
+"game_date": "2013-12-08",
+"espn_home_id": "2545",
+"espn_away_id": "2534",
+"home_points": 30,
+"away_points": 29
+},
+{
+"espn_game_id": "333472197",
+"game_date": "2013-12-14",
+"espn_home_id": "2197",
+"espn_away_id": "119",
+"home_points": 39,
+"away_points": 49
+},
+{
+"espn_game_id": "333480331",
+"game_date": "2013-12-14",
+"espn_home_id": "331",
+"espn_away_id": "55",
+"home_points": 35,
+"away_points": 24
+},
+{
+"espn_game_id": "333482449",
+"game_date": "2013-12-14",
+"espn_home_id": "2449",
+"espn_away_id": "324",
+"home_points": 48,
+"away_points": 14
+},
+{
+"espn_game_id": "333482545",
+"game_date": "2013-12-15",
+"espn_home_id": "2545",
+"espn_away_id": "160",
+"home_points": 17,
+"away_points": 20
+}
+],
+"2015": [
+{
+"espn_game_id": "400557920",
+"game_date": "2014-09-14",
+"espn_home_id": "2320",
+"espn_away_id": "2637",
+"home_points": 73,
+"away_points": 0
+},
+{
+"espn_game_id": "400557922",
+"game_date": "2014-09-13",
+"espn_home_id": "2447",
+"espn_away_id": "2271",
+"home_points": 10,
+"away_points": 27
+},
+{
+"espn_game_id": "400557924",
+"game_date": "2014-09-13",
+"espn_home_id": "2534",
+"espn_away_id": "2570",
+"home_points": 21,
+"away_points": 47
+},
+{
+"espn_game_id": "400557925",
+"game_date": "2014-09-13",
+"espn_home_id": "2617",
+"espn_away_id": "2837",
+"home_points": 38,
+"away_points": 17
+},
+{
+"espn_game_id": "400557926",
+"game_date": "2014-09-20",
+"espn_home_id": "2000",
+"espn_away_id": "2916",
+"home_points": 21,
+"away_points": 0
+},
+{
+"espn_game_id": "400557927",
+"game_date": "2014-09-20",
+"espn_home_id": "2637",
+"espn_away_id": "2277",
+"home_points": 6,
+"away_points": 72
+},
+{
+"espn_game_id": "400557928",
+"game_date": "2014-09-21",
+"espn_home_id": "2320",
+"espn_away_id": "2401",
+"home_points": 55,
+"away_points": 10
+},
+{
+"espn_game_id": "400558164",
+"game_date": "2014-11-01",
+"espn_home_id": "2535",
+"espn_away_id": "3099",
+"home_points": 55,
+"away_points": 0
+},
+{
+"espn_game_id": "400558165",
+"game_date": "2014-11-01",
+"espn_home_id": "2382",
+"espn_away_id": "2643",
+"home_points": 26,
+"away_points": 28
+},
+{
+"espn_game_id": "400559243",
+"game_date": "2014-10-11",
+"espn_home_id": "2413",
+"espn_away_id": "294",
+"home_points": 26,
+"away_points": 45
+},
+{
+"espn_game_id": "400559251",
+"game_date": "2014-10-11",
+"espn_home_id": "2097",
+"espn_away_id": "2086",
+"home_points": 28,
+"away_points": 9
+},
+{
+"espn_game_id": "400559261",
+"game_date": "2014-10-11",
+"espn_home_id": "2181",
+"espn_away_id": "2166",
+"home_points": 51,
+"away_points": 14
+},
+{
+"espn_game_id": "400559266",
+"game_date": "2014-10-11",
+"espn_home_id": "2368",
+"espn_away_id": "2168",
+"home_points": 21,
+"away_points": 31
+},
+{
+"espn_game_id": "400559300",
+"game_date": "2014-10-11",
+"espn_home_id": "301",
+"espn_away_id": "56",
+"home_points": 31,
+"away_points": 23
+},
+{
+"espn_game_id": "400559320",
+"game_date": "2014-10-11",
+"espn_home_id": "2674",
+"espn_away_id": "2880",
+"home_points": 55,
+"away_points": 7
+},
+{
+"espn_game_id": "400577986",
+"game_date": "2014-09-27",
+"espn_home_id": "2598",
+"espn_away_id": "2355",
+"home_points": 80,
+"away_points": 0
+}
+],
+"2016": [
+{
+"espn_game_id": "400799631",
+"game_date": "2015-09-26",
+"espn_home_id": "2010",
+"espn_away_id": "2029",
+"home_points": 28,
+"away_points": 9
+},
+{
+"espn_game_id": "400799641",
+"game_date": "2015-09-26",
+"espn_home_id": "2400",
+"espn_away_id": "2011",
+"home_points": 15,
+"away_points": 45
+},
+{
+"espn_game_id": "400799649",
+"game_date": "2015-09-26",
+"espn_home_id": "2016",
+"espn_away_id": "3099",
+"home_points": 40,
+"away_points": 7
+},
+{
+"espn_game_id": "400799651",
+"game_date": "2015-10-17",
+"espn_home_id": "2016",
+"espn_away_id": "2755",
+"home_points": 34,
+"away_points": 35
+},
+{
+"espn_game_id": "400799664",
+"game_date": "2015-09-26",
+"espn_home_id": "2504",
+"espn_away_id": "2755",
+"home_points": 54,
+"away_points": 70
+},
+{
+"espn_game_id": "400799670",
+"game_date": "2015-09-26",
+"espn_home_id": "2296",
+"espn_away_id": "2640",
+"home_points": 34,
+"away_points": 30
+},
+{
+"espn_game_id": "400799675",
+"game_date": "2015-10-17",
+"espn_home_id": "2400",
+"espn_away_id": "2640",
+"home_points": 21,
+"away_points": 49
+},
+{
+"espn_game_id": "400799678",
+"game_date": "2015-10-17",
+"espn_home_id": "2582",
+"espn_away_id": "2504",
+"home_points": 42,
+"away_points": 47
+},
+{
+"espn_game_id": "400799872",
+"game_date": "2015-09-19",
+"espn_home_id": "2413",
+"espn_away_id": "3077",
+"home_points": 28,
+"away_points": 0
+},
+{
+"espn_game_id": "400799873",
+"game_date": "2015-09-19",
+"espn_home_id": "620",
+"espn_away_id": "2086",
+"home_points": 10,
+"away_points": 41
+},
+{
+"espn_game_id": "400799938",
+"game_date": "2015-10-03",
+"espn_home_id": "2110",
+"espn_away_id": "2000",
+"home_points": 42,
+"away_points": 14
+},
+{
+"espn_game_id": "400799940",
+"game_date": "2015-10-03",
+"espn_home_id": "2916",
+"espn_away_id": "2466",
+"home_points": 45,
+"away_points": 31
+},
+{
+"espn_game_id": "400799941",
+"game_date": "2015-10-03",
+"espn_home_id": "2447",
+"espn_away_id": "2377",
+"home_points": 7,
+"away_points": 37
+},
+{
+"espn_game_id": "400799943",
+"game_date": "2015-10-03",
+"espn_home_id": "2617",
+"espn_away_id": "2534",
+"home_points": 28,
+"away_points": 34
+}
+],
+"2017": [
+{
+"espn_game_id": "400869726",
+"game_date": "2016-09-03",
+"espn_home_id": "304",
+"espn_away_id": "2829",
+"home_points": 47,
+"away_points": 3
+},
+{
+"espn_game_id": "400869728",
+"game_date": "2016-09-03",
+"espn_home_id": "2458",
+"espn_away_id": "2826",
+"home_points": 56,
+"away_points": 27
+},
+{
+"espn_game_id": "400869729",
+"game_date": "2016-09-03",
+"espn_home_id": "2502",
+"espn_away_id": "2120",
+"home_points": 43,
+"away_points": 26
+},
+{
+"espn_game_id": "400869730",
+"game_date": "2016-09-04",
+"espn_home_id": "16",
+"espn_away_id": "2848",
+"home_points": 30,
+"away_points": 38
+}
+],
+"2018": [
+{
+"espn_game_id": "400952334",
+"game_date": "2017-09-10",
+"espn_home_id": "2320",
+"espn_away_id": "110243",
+"home_points": 72,
+"away_points": 6
+},
+{
+"espn_game_id": "400952340",
+"game_date": "2017-09-09",
+"espn_home_id": "2377",
+"espn_away_id": "53",
+"home_points": 42,
+"away_points": 21
+},
+{
+"espn_game_id": "400953928",
+"game_date": "2017-09-16",
+"espn_home_id": "219",
+"espn_away_id": "2477",
+"home_points": 42,
+"away_points": 24
+}
+],
+"2019": [
+{
+"espn_game_id": "401030437",
+"game_date": "2018-09-01",
+"espn_home_id": "2010",
+"espn_away_id": "2396",
+"home_points": 37,
+"away_points": 0
+},
+{
+"espn_game_id": "401030447",
+"game_date": "2018-09-01",
+"espn_home_id": "2011",
+"espn_away_id": "2657",
+"home_points": 26,
+"away_points": 20
+},
+{
+"espn_game_id": "401030461",
+"game_date": "2018-09-01",
+"espn_home_id": "2029",
+"espn_away_id": "60",
+"home_points": 30,
+"away_points": 34
+},
+{
+"espn_game_id": "401030484",
+"game_date": "2018-09-02",
+"espn_home_id": "2640",
+"espn_away_id": "110243",
+"home_points": 26,
+"away_points": 16
+},
+{
+"espn_game_id": "401034164",
+"game_date": "2018-11-17",
+"espn_home_id": "2261",
+"espn_away_id": "111610",
+"home_points": 44,
+"away_points": 17
+}
+],
+"2020": [
+{
+"espn_game_id": "401127028",
+"game_date": "2019-11-23",
+"espn_home_id": "2506",
+"espn_away_id": "111610",
+"home_points": 52,
+"away_points": 14
+}
+],
+"2021": [
+{
+"espn_game_id": "401316977",
+"game_date": "2021-04-11",
+"espn_home_id": "2184",
+"espn_away_id": "2529",
+"home_points": 27,
+"away_points": 34
+}
+]
+}

@@ -20,7 +20,11 @@ BOOTSTRAPS one:
    map contradicts is dropped, and the vote repeated, until none is left. The
    dropped contests go on to the id tiers.
 3. id tiers -- the twins' four tiers (exact / date_window / unordered_pair /
-   single_team) on the still-unmatched contests, using the voted team map.
+   single_team) on the still-unmatched contests, using the voted team map, then
+   two that also need the final score: pair_window (both teams, up to 3 days
+   apart) and single_team_window (one team, up to a day apart). They catch a
+   night game at a neutral site, which ESPN lists on the next UTC day and often
+   with home and away the other way round.
 
 A contest that survives everything keeps a NULL ``espn_game_id``; an ESPN game
 id claimed by two contests is voided on both (same rule as the twins).
@@ -30,10 +34,16 @@ one network call per season; the written json is then a pure offline read for
 stage 03's enrichment. Seasons are STARTING-year there (2025 = fall-2025);
 this repo's tree stays academic-year keyed (ay = season + 1).
 
+That release leaves out some games ESPN has a page for (107 of 2013 to
+2020, mostly in FCS conferences). ``--fetch-gaps`` looks the
+unmatched contests up on ESPN's daily scoreboards and keeps the games it finds
+in ``mfb/xwalk/espn_schedule_gaps.json``, which every later run reads offline.
+
 Usage::
 
     bash scripts/run_06_xwalk.sh --academic-year 2026     # the repo's locked .venv
     python python/ncaa_mfb_06_xwalk_build.py --all          # 2014..2026
+    bash scripts/run_06_xwalk.sh --all --fetch-gaps         # also asks ESPN's scoreboards
 """
 
 from __future__ import annotations
@@ -41,6 +51,7 @@ from __future__ import annotations
 import argparse
 import gzip
 import json
+from datetime import date, timedelta
 from pathlib import Path
 from typing import List, Optional
 
@@ -57,7 +68,22 @@ MATCH_METHODS = (
     "date_window",
     "unordered_pair",
     "single_team",
+    "pair_window",
+    "single_team_window",
 )
+
+#: ESPN scoreboard groups: FBS, FCS, and Divisions II and III (where a few home games of D-I teams are listed).
+SCOREBOARD_GROUPS = (80, 81, 35)
+
+#: What the matcher needs of an ESPN game.
+GAP_SCHEMA = {
+    "espn_game_id": pl.Utf8,
+    "game_date": pl.Date,
+    "espn_home_id": pl.Utf8,
+    "espn_away_id": pl.Utf8,
+    "home_points": pl.Int64,
+    "away_points": pl.Int64,
+}
 
 
 def xwalk_path(root: Path, academic_year: int) -> Path:
@@ -66,6 +92,10 @@ def xwalk_path(root: Path, academic_year: int) -> Path:
 
 def team_map_path(root: Path) -> Path:
     return root / "mfb" / "xwalk" / "espn_team_id.json"
+
+
+def gap_path(root: Path) -> Path:
+    return root / "mfb" / "xwalk" / "espn_schedule_gaps.json"
 
 
 def _utf8_id(column: str) -> pl.Expr:
@@ -194,6 +224,61 @@ def espn_schedule_side(academic_year: int) -> pl.DataFrame:
     )
 
 
+def load_gap_games(root: Path, academic_year: int) -> pl.DataFrame:
+    """The season's ESPN games that ``load_cfb_schedule`` leaves out, from ``espn_schedule_gaps.json``."""
+    path = gap_path(Path(root))
+    rows = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
+    season = rows.get(str(academic_year), [])
+    return pl.DataFrame(
+        season, schema={**GAP_SCHEMA, "game_date": pl.Utf8}
+    ).with_columns(pl.col("game_date").str.to_date("%Y-%m-%d"))
+
+
+def _with_games(espn: pl.DataFrame, extra: pl.DataFrame) -> pl.DataFrame:
+    """``espn`` plus the games of ``extra`` it doesn't hold."""
+    new = extra.join(espn, on="espn_game_id", how="anti")
+    return pl.concat([espn, new.select(espn.columns)]) if new.height else espn
+
+
+def scoreboard_games(dates: "list[date]") -> pl.DataFrame:
+    """The finished games of ESPN's scoreboards on those days and the days after (UTC)."""
+    from sportsdataverse.cfb import espn_cfb_schedule
+
+    days = sorted({d + timedelta(days=k) for d in dates for k in (0, 1)})
+    frames = [pl.DataFrame(schema=GAP_SCHEMA)]
+    for day in days:
+        for group in SCOREBOARD_GROUPS:
+            board = espn_cfb_schedule(dates=int(day.strftime("%Y%m%d")), groups=group)
+            if board.height == 0:
+                continue
+            frames.append(
+                board.filter(pl.col("status_type_completed") == True).select(  # noqa: E712
+                    _utf8_id("game_id").alias("espn_game_id"),
+                    pl.col("start_date").str.slice(0, 10).str.to_date("%Y-%m-%d").alias("game_date"),
+                    _utf8_id("home_id").alias("espn_home_id"),
+                    _utf8_id("away_id").alias("espn_away_id"),
+                    pl.col("home_score").cast(pl.Int64).alias("home_points"),
+                    pl.col("away_score").cast(pl.Int64).alias("away_points"),
+                )
+            )
+    return pl.concat(frames).unique(subset=["espn_game_id"], keep="first").sort("espn_game_id")
+
+
+def add_gap_games(root: Path, academic_year: int, games: pl.DataFrame) -> int:
+    """Merge ``games`` into ``espn_schedule_gaps.json``; returns how many are new."""
+    path = gap_path(root)
+    seasons = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
+    kept = {g["espn_game_id"]: g for g in seasons.get(str(academic_year), [])}
+    before = len(kept)
+    for game in games.with_columns(pl.col("game_date").cast(pl.Utf8)).to_dicts():
+        kept.setdefault(game["espn_game_id"], game)
+    if len(kept) > before:
+        seasons[str(academic_year)] = [kept[k] for k in sorted(kept)]
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(dict(sorted(seasons.items())), indent=0) + "\n", encoding="utf-8")
+    return len(kept) - before
+
+
 def _unambiguous(frame: pl.DataFrame, keys: List[str]) -> pl.DataFrame:
     """``keys -> espn_game_id``, keeping only keys resolving to exactly one game."""
     return (
@@ -285,12 +370,16 @@ def _drop_contradicted(matched: pl.DataFrame, espn: pl.DataFrame):
 
     A game whose score equals another game's of that day is matched to the wrong one, and its two votes can
     cost a team its place in the map. Each pass drops the matches in which a mapped team isn't playing, and
-    those in which neither team is playing going by the id most of its own games have (3 votes or more).
+    those in which a team isn't playing going by the id most of its own games have (3 votes or more), unless
+    the other team is.
     """
 
-    def absent(side: str, ids: "dict[str, str]") -> pl.Expr:
+    def playing(side: str, ids: "dict[str, str]") -> pl.Expr:
         known = pl.col(side).replace_strict(ids, default=None, return_dtype=pl.Utf8)
-        return (known.ne(pl.col("espn_home_id")) & known.ne(pl.col("espn_away_id"))).fill_null(False)
+        return known.eq(pl.col("espn_home_id")) | known.eq(pl.col("espn_away_id"))  # null for an unknown team
+
+    def absent(side: str, ids: "dict[str, str]") -> pl.Expr:
+        return playing(side, ids).not_().fill_null(False)
 
     while True:
         votes = _team_votes(matched, espn)
@@ -303,13 +392,44 @@ def _drop_contradicted(matched: pl.DataFrame, espn: pl.DataFrame):
             .filter(
                 ~absent("ncaa_home_id", team_map)
                 & ~absent("ncaa_away_id", team_map)
-                & ~(absent("ncaa_home_id", leading) & absent("ncaa_away_id", leading))
+                & (
+                    playing("ncaa_home_id", leading).fill_null(False)
+                    | playing("ncaa_away_id", leading).fill_null(False)
+                    | ~(absent("ncaa_home_id", leading) | absent("ncaa_away_id", leading))
+                )
             )
             .select(matched.columns)
         )
         if kept.height == matched.height:
             return matched, team_map
         matched = kept
+
+
+def _listed_twice(root: Path, ncaa: pl.DataFrame) -> "list[str]":
+    """The empty copies of games the site lists under two contest ids (Florida State's of 2020).
+
+    Two contests with the same teams on the same day would both claim the ESPN game and lose it. The copy
+    whose saved page holds the plays keeps it.
+    """
+
+    def plays(contest_id: str) -> int:
+        path = root / "mfb" / "json" / f"{contest_id}.json.gz"
+        return len(json.loads(gzip.decompress(path.read_bytes())).get("pbp") or []) if path.is_file() else 0
+
+    twins = (
+        ncaa.drop_nulls(["ncaa_home_id", "ncaa_away_id"])
+        .group_by("game_date", "ncaa_home_id", "ncaa_away_id")
+        .agg("contest_id")
+        .filter(pl.col("contest_id").list.len() > 1)
+        .get_column("contest_id")
+        .to_list()
+    )
+    empty: "list[str]" = []
+    for ids in twins:
+        without = [c for c in ids if not plays(c)]
+        if len(ids) - len(without) == 1:
+            empty += without
+    return empty
 
 
 def build_season_xwalk(
@@ -334,6 +454,7 @@ def build_season_xwalk(
             ),
             {},
         )
+    espn = _with_games(espn, load_gap_games(root, academic_year))
 
     windowed = pl.concat(
         [espn.with_columns(pl.col("game_date") + pl.duration(days=d)) for d in (-1, 1)]
@@ -343,6 +464,8 @@ def build_season_xwalk(
     _SCORE = ["game_date", "home_points", "away_points"]
     _SPAIR = ["game_date", "score_lo", "score_hi"]
 
+    copies = _listed_twice(root, ncaa)
+    everything, ncaa = ncaa, ncaa.filter(~pl.col("contest_id").is_in(copies))
     pending = ncaa
     matched: List[pl.DataFrame] = []
 
@@ -410,7 +533,11 @@ def build_season_xwalk(
         espn_long = pl.concat(
             [
                 espn_ids.select(
-                    "espn_game_id", "game_date", pl.col(side).alias("espn_team_id")
+                    "espn_game_id",
+                    "game_date",
+                    pl.col(side).alias("espn_team_id"),
+                    score_lo,
+                    score_hi,
                 )
                 for side in ("home_espn_team_id", "away_espn_team_id")
             ]
@@ -418,6 +545,12 @@ def build_season_xwalk(
         _EXACT = ["game_date", "home_espn_team_id", "away_espn_team_id"]
         _PAIR = ["game_date", "team_lo", "team_hi"]
         _SINGLE = ["game_date", "espn_team_id"]
+        _FINAL = ["score_lo", "score_hi"]
+
+        def within(days: int, frame: pl.DataFrame) -> pl.DataFrame:
+            return pl.concat(
+                [frame.with_columns(pl.col("game_date") + pl.duration(days=d)) for d in range(-days, days + 1)]
+            )
 
         def run_id_tier(method, keys, lookup, extra=()):
             nonlocal pending
@@ -449,8 +582,28 @@ def build_season_xwalk(
                 ),
             ),
         )
+        run_id_tier(
+            "pair_window",
+            _PAIR + _FINAL,
+            within(3, espn_ids.with_columns(team_lo, team_hi, score_lo, score_hi)),
+            (team_lo, team_hi, score_lo, score_hi),
+        )
+        run_id_tier(
+            "single_team_window",
+            _SINGLE + _FINAL,
+            within(1, espn_long),
+            (
+                pl.coalesce("home_espn_team_id", "away_espn_team_id").alias(
+                    "espn_team_id"
+                ),
+                score_lo,
+                score_hi,
+            ),
+        )
 
-    unmatched = pending.select(
+    unmatched = pl.concat(
+        [pending.select("contest_id"), everything.filter(pl.col("contest_id").is_in(copies)).select("contest_id")]
+    ).select(
         "contest_id",
         pl.lit(None, dtype=pl.Utf8).alias("espn_game_id"),
         pl.lit(None, dtype=pl.Utf8).alias("match_method"),
@@ -479,6 +632,21 @@ def build_season_xwalk(
             .alias("match_method"),
         )
     return result.sort("contest_id"), team_map
+
+
+def fill_gaps(
+    root: Path, academic_year: int, frame: pl.DataFrame, espn: pl.DataFrame, scoreboard=scoreboard_games
+) -> int:
+    """Look the unmatched contests of ``frame`` up on ESPN's scoreboards; returns how many games were added."""
+    unmatched = frame.filter(pl.col("espn_game_id").is_null()).join(
+        ncaa_schedule_side(root, academic_year), on="contest_id"
+    )
+    dates = unmatched.get_column("game_date").drop_nulls().unique().to_list()
+    if not dates:
+        return 0
+    found = scoreboard(dates).join(espn, on="espn_game_id", how="anti")
+    matched, _ = build_season_xwalk(root, academic_year, espn=_with_games(espn, found))
+    return add_gap_games(root, academic_year, found.join(matched, on="espn_game_id", how="semi"))
 
 
 def write_season_xwalk(root: Path, academic_year: int, frame: pl.DataFrame) -> Path:
@@ -519,6 +687,11 @@ def main(argv: "list[str] | None" = None) -> int:
     ap.add_argument("--academic-year", type=int, default=None)
     ap.add_argument("--all", action="store_true", help="build every academic year from 2014 through the current one")
     ap.add_argument("--root", default=str(REPO_ROOT))
+    ap.add_argument(
+        "--fetch-gaps",
+        action="store_true",
+        help="look unmatched contests up on ESPN's daily scoreboards and keep the games found",
+    )
     from ncaa_mfb_raw_scrape import coverage_years
 
     args = ap.parse_args(argv)
@@ -527,7 +700,10 @@ def main(argv: "list[str] | None" = None) -> int:
     if years == [None]:
         ap.error("--academic-year or --all required")
     for ay in years:
-        frame, team_map = build_season_xwalk(root, ay)
+        espn = espn_schedule_side(ay)
+        frame, team_map = build_season_xwalk(root, ay, espn=espn)
+        if args.fetch_gaps and espn.height and fill_gaps(root, ay, frame, espn):
+            frame, team_map = build_season_xwalk(root, ay, espn=espn)
         write_season_xwalk(root, ay, frame)
         merge_team_map(root, team_map)
         n = frame.height
