@@ -72,8 +72,8 @@ the 2013 SWAC championship twice (333412296 is the page with the plays).
 Nine contests stay empty. The site has two of Florida State's 2020 games twice, and only the copy with the plays gets
 the id. The other seven are 2013 games whose pages were never saved, so there is no score to match by.
 
-A filled id reaches the game files and the releases when stage 03 reads the season again (`--force`) and the data repo
-publishes it.
+A filled id reaches the schedule table when stage 05 runs again, and the game files and the releases when stage 03 reads
+the season again (`--force`) and the data repo publishes it.
 
 ## Backfill
 

@@ -127,17 +127,37 @@ def test_the_copy_with_the_plays_keeps_the_espn_game(tmp_path) -> None:
 
 
 def test_a_game_listed_again_days_later_does_not_cost_it_its_id(tmp_path) -> None:
-    """VMI's 2025 games under a second contest id three days on: the first listing keeps the ESPN game."""
-    real, espn = _season(tmp_path, 2026)
-    path = tmp_path / "mfb" / "schedules" / "parquet" / "2026.parquet"
+    """The games of eight teams under a second contest id three days on: the first listing keeps the ESPN game."""
+    expected, espn = _same_score_season(tmp_path)
+    path = tmp_path / "mfb" / "schedules" / "parquet" / "2027.parquet"
     listed = pl.read_parquet(path)
     again = listed.with_columns(
         (pl.lit("9") + pl.col("contest_id")).alias("contest_id"),
         (pl.col("date").str.to_date("%m/%d/%Y") + pl.duration(days=3)).dt.strftime("%m/%d/%Y").alias("date"),
     )
     pl.concat([listed, again]).write_parquet(path)
-    got = _matches(tmp_path, 2026, espn)
-    assert {c: got[c][0] for c in real["expected"]} == real["expected"]
+    got = _matches(tmp_path, 2027, espn)
+    assert {c: got[c][0] for c in expected} == expected
+
+
+def test_a_known_opponent_in_no_game_is_not_overlooked(tmp_path) -> None:
+    """With ESPN's Alabama and Florida game gone, neither team's next-day game of that score stands in for it."""
+    _, espn = _season(tmp_path, 2021)
+    title = espn.filter(pl.col("espn_game_id") == "401237074")
+    stand_in = title.with_columns(espn_game_id=pl.lit("1"), espn_home_id=pl.lit("999999"))
+    assert title.item(0, "espn_home_id") == "57"  # Florida's place is taken by a team that isn't playing
+    got = _matches(tmp_path, 2021, pl.concat([espn.filter(pl.col("espn_game_id") != "401237074"), stand_in]))
+    assert got["1994306"] == (None, None)
+
+
+def test_an_empty_schedule_release_keeps_the_last_ids(tmp_path, monkeypatch) -> None:
+    _, espn = _season(tmp_path, 2026)
+    monkeypatch.setattr(xw, "espn_schedule_side", lambda ay: espn)
+    assert xw.main(["--academic-year", "2026", "--root", str(tmp_path)]) == 0
+    ids = xw.load_espn_game_index(tmp_path, 2026)
+    monkeypatch.setattr(xw, "espn_schedule_side", lambda ay: pl.DataFrame())
+    assert xw.main(["--academic-year", "2026", "--root", str(tmp_path)]) == 0
+    assert ids and xw.load_espn_game_index(tmp_path, 2026) == ids
 
 
 def test_a_wrong_score_match_does_not_void_the_right_one(tmp_path) -> None:

@@ -275,7 +275,9 @@ def add_gap_games(root: Path, academic_year: int, games: pl.DataFrame) -> int:
     if len(kept) > before:
         seasons[str(academic_year)] = [kept[k] for k in sorted(kept)]
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps(dict(sorted(seasons.items())), indent=0) + "\n", encoding="utf-8")
+        tmp = path.with_suffix(path.suffix + ".tmp")
+        tmp.write_text(json.dumps(dict(sorted(seasons.items())), indent=0) + "\n", encoding="utf-8")
+        tmp.replace(path)
     return len(kept) - before
 
 
@@ -592,17 +594,17 @@ def build_season_xwalk(
             within(3, free_ids.with_columns(team_lo, team_hi, score_lo, score_hi)),
             (team_lo, team_hi, score_lo, score_hi),
         )
+        # with both teams known, one of them in another game of that score is not this one
+        one_known = (
+            pl.when(pl.col("home_espn_team_id").is_null() | pl.col("away_espn_team_id").is_null())
+            .then(pl.coalesce("home_espn_team_id", "away_espn_team_id"))
+            .alias("espn_team_id")
+        )
         run_id_tier(
             "single_team_window",
             _SINGLE + _FINAL,
             within(1, espn_long.filter(~pl.col("espn_game_id").is_in(taken.implode()))),
-            (
-                pl.coalesce("home_espn_team_id", "away_espn_team_id").alias(
-                    "espn_team_id"
-                ),
-                score_lo,
-                score_hi,
-            ),
+            (one_known, score_lo, score_hi),
         )
 
     unmatched = pl.concat(
@@ -705,6 +707,9 @@ def main(argv: "list[str] | None" = None) -> int:
         ap.error("--academic-year or --all required")
     for ay in years:
         espn = espn_schedule_side(ay)
+        if espn.height == 0 and load_espn_game_index(root, ay):
+            print(f"ay{ay}: the schedule release has no rows; kept the ids of the last run", flush=True)
+            continue
         frame, team_map = build_season_xwalk(root, ay, espn=espn)
         if args.fetch_gaps and espn.height and fill_gaps(root, ay, frame, espn):
             frame, team_map = build_season_xwalk(root, ay, espn=espn)
