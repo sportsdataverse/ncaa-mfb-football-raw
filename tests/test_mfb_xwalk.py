@@ -126,6 +126,20 @@ def test_the_copy_with_the_plays_keeps_the_espn_game(tmp_path) -> None:
     assert (got["1976934"][0], got["1974197"][0]) == ("401238034", None)
 
 
+def test_a_game_listed_again_days_later_does_not_cost_it_its_id(tmp_path) -> None:
+    """VMI's 2025 games under a second contest id three days on: the first listing keeps the ESPN game."""
+    real, espn = _season(tmp_path, 2026)
+    path = tmp_path / "mfb" / "schedules" / "parquet" / "2026.parquet"
+    listed = pl.read_parquet(path)
+    again = listed.with_columns(
+        (pl.lit("9") + pl.col("contest_id")).alias("contest_id"),
+        (pl.col("date").str.to_date("%m/%d/%Y") + pl.duration(days=3)).dt.strftime("%m/%d/%Y").alias("date"),
+    )
+    pl.concat([listed, again]).write_parquet(path)
+    got = _matches(tmp_path, 2026, espn)
+    assert {c: got[c][0] for c in real["expected"]} == real["expected"]
+
+
 def test_a_wrong_score_match_does_not_void_the_right_one(tmp_path) -> None:
     """VMI beat Ferrum 42-7 the day ESPN (UTC) has Northwestern beating Western Illinois 42-7."""
     _, espn = _season(tmp_path, 2026)

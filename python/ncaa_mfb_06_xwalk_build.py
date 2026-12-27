@@ -582,16 +582,20 @@ def build_season_xwalk(
                 ),
             ),
         )
+        # these two look days around a game: one already matched is not offered again, or a contest listed a second
+        # time would claim it and the collision rule below would take it from both
+        taken = pl.concat(matched).get_column("espn_game_id") if matched else pl.Series([], dtype=pl.Utf8)
+        free_ids = espn_ids.filter(~pl.col("espn_game_id").is_in(taken.implode()))
         run_id_tier(
             "pair_window",
             _PAIR + _FINAL,
-            within(3, espn_ids.with_columns(team_lo, team_hi, score_lo, score_hi)),
+            within(3, free_ids.with_columns(team_lo, team_hi, score_lo, score_hi)),
             (team_lo, team_hi, score_lo, score_hi),
         )
         run_id_tier(
             "single_team_window",
             _SINGLE + _FINAL,
-            within(1, espn_long),
+            within(1, espn_long.filter(~pl.col("espn_game_id").is_in(taken.implode()))),
             (
                 pl.coalesce("home_espn_team_id", "away_espn_team_id").alias(
                     "espn_team_id"
