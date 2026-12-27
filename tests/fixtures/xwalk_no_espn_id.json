@@ -1,0 +1,3100 @@
+{
+"2014": {
+"ncaa": [
+{
+"team_id": "62791",
+"date": "08/29/2013",
+"opponent_id": "62854",
+"opponent": "Jackson St.",
+"team_score": 34,
+"opponent_score": 7,
+"contest_id": "688877"
+},
+{
+"team_id": "62854",
+"date": "08/29/2013",
+"opponent_id": "62791",
+"opponent": "@ Tulane",
+"team_score": 7,
+"opponent_score": 34,
+"contest_id": "688877"
+},
+{
+"team_id": "62912",
+"date": "08/29/2013",
+"opponent_id": "62913",
+"opponent": "UT Martin",
+"team_score": 21,
+"opponent_score": 31,
+"contest_id": "688891"
+},
+{
+"team_id": "62913",
+"date": "08/29/2013",
+"opponent_id": "62912",
+"opponent": "@ Chattanooga",
+"team_score": 31,
+"opponent_score": 21,
+"contest_id": "688891"
+},
+{
+"team_id": "62811",
+"date": "09/07/2013",
+"opponent_id": "62854",
+"opponent": "@ Jackson St.",
+"team_score": 23,
+"opponent_score": 30,
+"contest_id": "689034"
+},
+{
+"team_id": "62854",
+"date": "09/07/2013",
+"opponent_id": "62811",
+"opponent": "Alabama St.",
+"team_score": 30,
+"opponent_score": 23,
+"contest_id": "689034"
+},
+{
+"team_id": "62692",
+"date": "09/07/2013",
+"opponent_id": "62913",
+"opponent": "UT Martin",
+"team_score": 63,
+"opponent_score": 14,
+"contest_id": "689190"
+},
+{
+"team_id": "62913",
+"date": "09/07/2013",
+"opponent_id": "62692",
+"opponent": "@ Boise St.",
+"team_score": 14,
+"opponent_score": 63,
+"contest_id": "689190"
+},
+{
+"team_id": "62913",
+"date": "09/14/2013",
+"opponent_id": "62926",
+"opponent": "Central Ark.",
+"team_score": 24,
+"opponent_score": 23,
+"contest_id": "689517"
+},
+{
+"team_id": "62926",
+"date": "09/14/2013",
+"opponent_id": "62913",
+"opponent": "@ UT Martin",
+"team_score": 23,
+"opponent_score": 24,
+"contest_id": "689517"
+},
+{
+"team_id": "62854",
+"date": "09/14/2013",
+"opponent_id": "62910",
+"opponent": "Tennessee St. @ Memphis, Tenn.",
+"team_score": 16,
+"opponent_score": 26,
+"contest_id": "689595"
+},
+{
+"team_id": "62910",
+"date": "09/14/2013",
+"opponent_id": "62854",
+"opponent": "Jackson St. @ Memphis, Tenn.",
+"team_score": 26,
+"opponent_score": 16,
+"contest_id": "689595"
+},
+{
+"team_id": "62854",
+"date": "09/19/2013",
+"opponent_id": "62914",
+"opponent": "Texas Southern",
+"team_score": 35,
+"opponent_score": 7,
+"contest_id": "689599"
+},
+{
+"team_id": "62914",
+"date": "09/19/2013",
+"opponent_id": "62854",
+"opponent": "@ Jackson St.",
+"team_score": 7,
+"opponent_score": 35,
+"contest_id": "689599"
+},
+{
+"team_id": "62854",
+"date": "09/28/2013",
+"opponent_id": "62904",
+"opponent": "@ Southern U.",
+"team_score": 19,
+"opponent_score": 14,
+"contest_id": "689990"
+},
+{
+"team_id": "62904",
+"date": "09/28/2013",
+"opponent_id": "62854",
+"opponent": "Jackson St.",
+"team_score": 14,
+"opponent_score": 19,
+"contest_id": "689990"
+},
+{
+"team_id": "62901",
+"date": "09/28/2013",
+"opponent_id": "62913",
+"opponent": "UT Martin",
+"team_score": 7,
+"opponent_score": 17,
+"contest_id": "690074"
+},
+{
+"team_id": "62913",
+"date": "09/28/2013",
+"opponent_id": "62901",
+"opponent": "@ Southeast Mo. St.",
+"team_score": 17,
+"opponent_score": 7,
+"contest_id": "690074"
+},
+{
+"team_id": "62855",
+"date": "10/05/2013",
+"opponent_id": "62913",
+"opponent": "@ UT Martin",
+"team_score": 41,
+"opponent_score": 27,
+"contest_id": "690291"
+},
+{
+"team_id": "62913",
+"date": "10/05/2013",
+"opponent_id": "62855",
+"opponent": "Jacksonville St.",
+"team_score": 27,
+"opponent_score": 41,
+"contest_id": "690291"
+},
+{
+"team_id": "62854",
+"date": "10/05/2013",
+"opponent_id": "62930",
+"opponent": "Ark.-Pine Bluff",
+"team_score": 42,
+"opponent_score": 33,
+"contest_id": "690456"
+},
+{
+"team_id": "62930",
+"date": "10/05/2013",
+"opponent_id": "62854",
+"opponent": "@ Jackson St.",
+"team_score": 33,
+"opponent_score": 42,
+"contest_id": "690456"
+},
+{
+"team_id": "62911",
+"date": "10/10/2013",
+"opponent_id": "62913",
+"opponent": "UT Martin",
+"team_score": 17,
+"opponent_score": 28,
+"contest_id": "690503"
+},
+{
+"team_id": "62913",
+"date": "10/10/2013",
+"opponent_id": "62911",
+"opponent": "@ Tennessee Tech",
+"team_score": 28,
+"opponent_score": 17,
+"contest_id": "690503"
+},
+{
+"team_id": "62854",
+"date": "10/12/2013",
+"opponent_id": "62866",
+"opponent": "@ Mississippi Val.",
+"team_score": 26,
+"opponent_score": 17,
+"contest_id": "690596"
+},
+{
+"team_id": "62866",
+"date": "10/12/2013",
+"opponent_id": "62854",
+"opponent": "Jackson St.",
+"team_score": 17,
+"opponent_score": 26,
+"contest_id": "690596"
+},
+{
+"team_id": "62910",
+"date": "10/19/2013",
+"opponent_id": "62913",
+"opponent": "@ UT Martin",
+"team_score": 29,
+"opponent_score": 15,
+"contest_id": "690992"
+},
+{
+"team_id": "62913",
+"date": "10/19/2013",
+"opponent_id": "62910",
+"opponent": "Tennessee St.",
+"team_score": 15,
+"opponent_score": 29,
+"contest_id": "690992"
+},
+{
+"team_id": "62814",
+"date": "10/26/2013",
+"opponent_id": "62913",
+"opponent": "UT Martin",
+"team_score": 14,
+"opponent_score": 38,
+"contest_id": "691290"
+},
+{
+"team_id": "62913",
+"date": "10/26/2013",
+"opponent_id": "62814",
+"opponent": "@ Austin Peay",
+"team_score": 38,
+"opponent_score": 14,
+"contest_id": "691290"
+},
+{
+"team_id": "62854",
+"date": "10/26/2013",
+"opponent_id": "62887",
+"opponent": "Prairie View @ Shreveport, La.",
+"team_score": 38,
+"opponent_score": 51,
+"contest_id": "691411"
+},
+{
+"team_id": "62887",
+"date": "10/26/2013",
+"opponent_id": "62854",
+"opponent": "Jackson St. @ Shreveport, La.",
+"team_score": 51,
+"opponent_score": 38,
+"contest_id": "691411"
+},
+{
+"team_id": "62872",
+"date": "11/02/2013",
+"opponent_id": "62913",
+"opponent": "@ UT Martin",
+"team_score": 17,
+"opponent_score": 45,
+"contest_id": "691549"
+},
+{
+"team_id": "62913",
+"date": "11/02/2013",
+"opponent_id": "62872",
+"opponent": "Murray St.",
+"team_score": 45,
+"opponent_score": 17,
+"contest_id": "691549"
+},
+{
+"team_id": "62735",
+"date": "11/09/2013",
+"opponent_id": "62913",
+"opponent": "UT Martin",
+"team_score": 21,
+"opponent_score": 6,
+"contest_id": "691920"
+},
+{
+"team_id": "62913",
+"date": "11/09/2013",
+"opponent_id": "62735",
+"opponent": "@ Memphis",
+"team_score": 6,
+"opponent_score": 21,
+"contest_id": "691920"
+},
+{
+"team_id": "62810",
+"date": "11/09/2013",
+"opponent_id": "62854",
+"opponent": "Jackson St.",
+"team_score": 20,
+"opponent_score": 26,
+"contest_id": "692030"
+},
+{
+"team_id": "62854",
+"date": "11/09/2013",
+"opponent_id": "62810",
+"opponent": "@ Alabama A&M",
+"team_score": 26,
+"opponent_score": 20,
+"contest_id": "692030"
+},
+{
+"team_id": "62813",
+"date": "11/16/2013",
+"opponent_id": "62854",
+"opponent": "@ Jackson St.",
+"team_score": 48,
+"opponent_score": 33,
+"contest_id": "692055"
+},
+{
+"team_id": "62854",
+"date": "11/16/2013",
+"opponent_id": "62813",
+"opponent": "Alcorn",
+"team_score": 33,
+"opponent_score": 48,
+"contest_id": "692055"
+},
+{
+"team_id": "62839",
+"date": "11/16/2013",
+"opponent_id": "62913",
+"opponent": "UT Martin",
+"team_score": 7,
+"opponent_score": 16,
+"contest_id": "692217"
+},
+{
+"team_id": "62913",
+"date": "11/16/2013",
+"opponent_id": "62839",
+"opponent": "@ Eastern Ky.",
+"team_score": 16,
+"opponent_score": 7,
+"contest_id": "692217"
+},
+{
+"team_id": "62838",
+"date": "11/23/2013",
+"opponent_id": "62913",
+"opponent": "@ UT Martin",
+"team_score": 70,
+"opponent_score": 22,
+"contest_id": "692362"
+},
+{
+"team_id": "62913",
+"date": "11/23/2013",
+"opponent_id": "62838",
+"opponent": "Eastern Ill.",
+"team_score": 22,
+"opponent_score": 70,
+"contest_id": "692362"
+},
+{
+"team_id": "62854",
+"date": "12/07/2013",
+"opponent_id": "62904",
+"opponent": "Southern U. @ Houston, Texas",
+"team_score": 27,
+"opponent_score": 34,
+"contest_id": "692585"
+},
+{
+"team_id": "62904",
+"date": "12/07/2013",
+"opponent_id": "62854",
+"opponent": "Jackson St. @ Houston, Texas",
+"team_score": 34,
+"opponent_score": 27,
+"contest_id": "692585"
+}
+],
+"espn": [
+{
+"espn_game_id": "332410189",
+"game_date": "2013-08-29",
+"espn_home_id": "189",
+"espn_away_id": "202",
+"home_points": 34,
+"away_points": 7
+},
+{
+"espn_game_id": "332410236",
+"game_date": "2013-08-29",
+"espn_home_id": "236",
+"espn_away_id": "2630",
+"home_points": 21,
+"away_points": 31
+},
+{
+"espn_game_id": "332412655",
+"game_date": "2013-08-30",
+"espn_home_id": "2655",
+"espn_away_id": "2296",
+"home_points": 34,
+"away_points": 7
+},
+{
+"espn_game_id": "332422247",
+"game_date": "2013-08-30",
+"espn_home_id": "2247",
+"espn_away_id": "2535",
+"home_points": 21,
+"away_points": 31
+},
+{
+"espn_game_id": "332500068",
+"game_date": "2013-09-07",
+"espn_home_id": "68",
+"espn_away_id": "2630",
+"home_points": 63,
+"away_points": 14
+},
+{
+"espn_game_id": "332502296",
+"game_date": "2013-09-07",
+"espn_home_id": "2296",
+"espn_away_id": "2011",
+"home_points": 30,
+"away_points": 23
+},
+{
+"espn_game_id": "332572296",
+"game_date": "2013-09-14",
+"espn_home_id": "2296",
+"espn_away_id": "2634",
+"home_points": 16,
+"away_points": 26
+},
+{
+"espn_game_id": "332572630",
+"game_date": "2013-09-14",
+"espn_home_id": "2630",
+"espn_away_id": "2110",
+"home_points": 24,
+"away_points": 23
+},
+{
+"espn_game_id": "332622296",
+"game_date": "2013-09-19",
+"espn_home_id": "2296",
+"espn_away_id": "2640",
+"home_points": 35,
+"away_points": 7
+},
+{
+"espn_game_id": "332712582",
+"game_date": "2013-09-28",
+"espn_home_id": "2582",
+"espn_away_id": "2296",
+"home_points": 14,
+"away_points": 19
+},
+{
+"espn_game_id": "332782296",
+"game_date": "2013-10-05",
+"espn_home_id": "2296",
+"espn_away_id": "2029",
+"home_points": 42,
+"away_points": 33
+},
+{
+"espn_game_id": "332852400",
+"game_date": "2013-10-12",
+"espn_home_id": "2400",
+"espn_away_id": "2296",
+"home_points": 17,
+"away_points": 26
+},
+{
+"espn_game_id": "332992026",
+"game_date": "2013-10-26",
+"espn_home_id": "2026",
+"espn_away_id": "290",
+"home_points": 38,
+"away_points": 14
+},
+{
+"espn_game_id": "332992504",
+"game_date": "2013-10-26",
+"espn_home_id": "2504",
+"espn_away_id": "2296",
+"home_points": 38,
+"away_points": 51
+},
+{
+"espn_game_id": "333110024",
+"game_date": "2013-11-08",
+"espn_home_id": "24",
+"espn_away_id": "2483",
+"home_points": 26,
+"away_points": 20
+},
+{
+"espn_game_id": "333130235",
+"game_date": "2013-11-09",
+"espn_home_id": "235",
+"espn_away_id": "2630",
+"home_points": 21,
+"away_points": 6
+},
+{
+"espn_game_id": "333132010",
+"game_date": "2013-11-09",
+"espn_home_id": "2010",
+"espn_away_id": "2296",
+"home_points": 20,
+"away_points": 26
+},
+{
+"espn_game_id": "333202296",
+"game_date": "2013-11-16",
+"espn_home_id": "2296",
+"espn_away_id": "2016",
+"home_points": 33,
+"away_points": 48
+}
+],
+"gaps": [
+{
+"espn_game_id": "332712546",
+"game_date": "2013-09-28",
+"espn_home_id": "2546",
+"espn_away_id": "2630",
+"home_points": 7,
+"away_points": 17
+},
+{
+"espn_game_id": "332782630",
+"game_date": "2013-10-05",
+"espn_home_id": "2630",
+"espn_away_id": "55",
+"home_points": 27,
+"away_points": 41
+},
+{
+"espn_game_id": "332832635",
+"game_date": "2013-10-11",
+"espn_home_id": "2635",
+"espn_away_id": "2630",
+"home_points": 17,
+"away_points": 28
+},
+{
+"espn_game_id": "332922630",
+"game_date": "2013-10-19",
+"espn_home_id": "2630",
+"espn_away_id": "2634",
+"home_points": 15,
+"away_points": 29
+},
+{
+"espn_game_id": "332992046",
+"game_date": "2013-10-26",
+"espn_home_id": "2046",
+"espn_away_id": "2630",
+"home_points": 14,
+"away_points": 38
+},
+{
+"espn_game_id": "333062630",
+"game_date": "2013-11-02",
+"espn_home_id": "2630",
+"espn_away_id": "93",
+"home_points": 45,
+"away_points": 17
+},
+{
+"espn_game_id": "333202198",
+"game_date": "2013-11-16",
+"espn_home_id": "2198",
+"espn_away_id": "2630",
+"home_points": 7,
+"away_points": 16
+},
+{
+"espn_game_id": "333272630",
+"game_date": "2013-11-23",
+"espn_home_id": "2630",
+"espn_away_id": "2197",
+"home_points": 22,
+"away_points": 70
+},
+{
+"espn_game_id": "333412296",
+"game_date": "2013-12-07",
+"espn_home_id": "2296",
+"espn_away_id": "2582",
+"home_points": 27,
+"away_points": 34
+}
+],
+"expected": {
+"688877": "332412655",
+"688891": "332410236",
+"689034": "332502296",
+"689190": "332500068",
+"689517": "332572630",
+"689595": "332572296",
+"689599": "332622296",
+"689990": "332712582",
+"690074": "332712546",
+"690291": "332782630",
+"690456": "332782296",
+"690503": "332832635",
+"690596": "332852400",
+"690992": "332922630",
+"691290": "332992046",
+"691411": "332992504",
+"691549": "333062630",
+"691920": "333130235",
+"692030": "333132010",
+"692055": "333202296",
+"692217": "333202198",
+"692362": "333272630",
+"692585": "333412296"
+}
+},
+"2021": {
+"ncaa": [
+{
+"team_id": "499542",
+"date": "09/12/2020",
+"opponent_id": "499546",
+"opponent": "Georgia Tech",
+"team_score": 13,
+"opponent_score": 16,
+"contest_id": "1974084"
+},
+{
+"team_id": "499546",
+"date": "09/12/2020",
+"opponent_id": "499542",
+"opponent": "@ Florida St.",
+"team_score": 16,
+"opponent_score": 13,
+"contest_id": "1974084"
+},
+{
+"team_id": "499542",
+"date": "09/26/2020",
+"opponent_id": "499566",
+"opponent": "@ Miami (FL)",
+"team_score": 10,
+"opponent_score": 52,
+"contest_id": "1974143"
+},
+{
+"team_id": "499566",
+"date": "09/26/2020",
+"opponent_id": "499542",
+"opponent": "Florida St.",
+"team_score": 52,
+"opponent_score": 10,
+"contest_id": "1974143"
+},
+{
+"team_id": "499512",
+"date": "09/26/2020",
+"opponent_id": "499573",
+"opponent": "@ Missouri",
+"team_score": 38,
+"opponent_score": 19,
+"contest_id": "1974149"
+},
+{
+"team_id": "499573",
+"date": "09/26/2020",
+"opponent_id": "499512",
+"opponent": "Alabama",
+"team_score": 19,
+"opponent_score": 38,
+"contest_id": "1974149"
+},
+{
+"team_id": "499543",
+"date": "09/26/2020",
+"opponent_id": "499572",
+"opponent": "@ Ole Miss",
+"team_score": 51,
+"opponent_score": 35,
+"contest_id": "1974150"
+},
+{
+"team_id": "499572",
+"date": "09/26/2020",
+"opponent_id": "499543",
+"opponent": "Florida",
+"team_score": 35,
+"opponent_score": 51,
+"contest_id": "1974150"
+},
+{
+"team_id": "499543",
+"date": "10/03/2020",
+"opponent_id": "499602",
+"opponent": "South Carolina",
+"team_score": 38,
+"opponent_score": 24,
+"contest_id": "1974185"
+},
+{
+"team_id": "499602",
+"date": "10/03/2020",
+"opponent_id": "499543",
+"opponent": "@ Florida",
+"team_score": 24,
+"opponent_score": 38,
+"contest_id": "1974185"
+},
+{
+"team_id": "499512",
+"date": "10/03/2020",
+"opponent_id": "499613",
+"opponent": "Texas A&M",
+"team_score": 52,
+"opponent_score": 24,
+"contest_id": "1974188"
+},
+{
+"team_id": "499613",
+"date": "10/03/2020",
+"opponent_id": "499512",
+"opponent": "@ Alabama",
+"team_score": 24,
+"opponent_score": 52,
+"contest_id": "1974188"
+},
+{
+"team_id": "499542",
+"date": "10/03/2020",
+"opponent_id": "499688",
+"opponent": "Jacksonville St.",
+"team_score": 41,
+"opponent_score": 24,
+"contest_id": "1974197"
+},
+{
+"team_id": "499688",
+"date": "10/03/2020",
+"opponent_id": "499542",
+"opponent": "@ Florida St.",
+"team_score": 24,
+"opponent_score": 41,
+"contest_id": "1974197"
+},
+{
+"team_id": "499512",
+"date": "10/10/2020",
+"opponent_id": "499572",
+"opponent": "@ Ole Miss",
+"team_score": 63,
+"opponent_score": 48,
+"contest_id": "1974222"
+},
+{
+"team_id": "499572",
+"date": "10/10/2020",
+"opponent_id": "499512",
+"opponent": "Alabama",
+"team_score": 48,
+"opponent_score": 63,
+"contest_id": "1974222"
+},
+{
+"team_id": "499543",
+"date": "10/10/2020",
+"opponent_id": "499613",
+"opponent": "@ Texas A&M",
+"team_score": 38,
+"opponent_score": 41,
+"contest_id": "1974224"
+},
+{
+"team_id": "499613",
+"date": "10/10/2020",
+"opponent_id": "499543",
+"opponent": "Florida",
+"team_score": 41,
+"opponent_score": 38,
+"contest_id": "1974224"
+},
+{
+"team_id": "499543",
+"date": "12/12/2020",
+"opponent_id": "499558",
+"opponent": "LSU",
+"team_score": 34,
+"opponent_score": 37,
+"contest_id": "1974255"
+},
+{
+"team_id": "499558",
+"date": "12/12/2020",
+"opponent_id": "499543",
+"opponent": "@ Florida",
+"team_score": 37,
+"opponent_score": 34,
+"contest_id": "1974255"
+},
+{
+"team_id": "499512",
+"date": "10/17/2020",
+"opponent_id": "499547",
+"opponent": "Georgia",
+"team_score": 41,
+"opponent_score": 24,
+"contest_id": "1974258"
+},
+{
+"team_id": "499547",
+"date": "10/17/2020",
+"opponent_id": "499512",
+"opponent": "@ Alabama",
+"team_score": 24,
+"opponent_score": 41,
+"contest_id": "1974258"
+},
+{
+"team_id": "499512",
+"date": "10/24/2020",
+"opponent_id": "499612",
+"opponent": "@ Tennessee",
+"team_score": 48,
+"opponent_score": 17,
+"contest_id": "1974275"
+},
+{
+"team_id": "499612",
+"date": "10/24/2020",
+"opponent_id": "499512",
+"opponent": "Alabama",
+"team_score": 17,
+"opponent_score": 48,
+"contest_id": "1974275"
+},
+{
+"team_id": "499542",
+"date": "10/24/2020",
+"opponent_id": "499560",
+"opponent": "@ Louisville",
+"team_score": 16,
+"opponent_score": 48,
+"contest_id": "1974276"
+},
+{
+"team_id": "499560",
+"date": "10/24/2020",
+"opponent_id": "499542",
+"opponent": "Florida St.",
+"team_score": 48,
+"opponent_score": 16,
+"contest_id": "1974276"
+},
+{
+"team_id": "499543",
+"date": "10/31/2020",
+"opponent_id": "499573",
+"opponent": "Missouri",
+"team_score": 41,
+"opponent_score": 17,
+"contest_id": "1974294"
+},
+{
+"team_id": "499573",
+"date": "10/31/2020",
+"opponent_id": "499543",
+"opponent": "@ Florida",
+"team_score": 17,
+"opponent_score": 41,
+"contest_id": "1974294"
+},
+{
+"team_id": "499512",
+"date": "10/31/2020",
+"opponent_id": "499571",
+"opponent": "Mississippi St.",
+"team_score": 41,
+"opponent_score": 0,
+"contest_id": "1974325"
+},
+{
+"team_id": "499571",
+"date": "10/31/2020",
+"opponent_id": "499512",
+"opponent": "@ Alabama",
+"team_score": 0,
+"opponent_score": 41,
+"contest_id": "1974325"
+},
+{
+"team_id": "499543",
+"date": "11/07/2020",
+"opponent_id": "499547",
+"opponent": "Georgia @Jacksonville, FL",
+"team_score": 44,
+"opponent_score": 28,
+"contest_id": "1974370"
+},
+{
+"team_id": "499547",
+"date": "11/07/2020",
+"opponent_id": "499543",
+"opponent": "Florida @Jacksonville, FL",
+"team_score": 28,
+"opponent_score": 44,
+"contest_id": "1974370"
+},
+{
+"team_id": "499542",
+"date": "11/14/2020",
+"opponent_id": "499581",
+"opponent": "@ NC State",
+"team_score": 22,
+"opponent_score": 38,
+"contest_id": "1974378"
+},
+{
+"team_id": "499581",
+"date": "11/14/2020",
+"opponent_id": "499542",
+"opponent": "Florida St.",
+"team_score": 38,
+"opponent_score": 22,
+"contest_id": "1974378"
+},
+{
+"team_id": "499517",
+"date": "11/14/2020",
+"opponent_id": "499543",
+"opponent": "@ Florida",
+"team_score": 35,
+"opponent_score": 63,
+"contest_id": "1974393"
+},
+{
+"team_id": "499543",
+"date": "11/14/2020",
+"opponent_id": "499517",
+"opponent": "Arkansas",
+"team_score": 63,
+"opponent_score": 35,
+"contest_id": "1974393"
+},
+{
+"team_id": "499512",
+"date": "12/05/2020",
+"opponent_id": "499558",
+"opponent": "@ LSU",
+"team_score": 55,
+"opponent_score": 17,
+"contest_id": "1974396"
+},
+{
+"team_id": "499558",
+"date": "12/05/2020",
+"opponent_id": "499512",
+"opponent": "Alabama",
+"team_score": 17,
+"opponent_score": 55,
+"contest_id": "1974396"
+},
+{
+"team_id": "499543",
+"date": "11/21/2020",
+"opponent_id": "499628",
+"opponent": "@ Vanderbilt",
+"team_score": 38,
+"opponent_score": 17,
+"contest_id": "1974425"
+},
+{
+"team_id": "499628",
+"date": "11/21/2020",
+"opponent_id": "499543",
+"opponent": "Florida",
+"team_score": 17,
+"opponent_score": 38,
+"contest_id": "1974425"
+},
+{
+"team_id": "499512",
+"date": "11/21/2020",
+"opponent_id": "499557",
+"opponent": "Kentucky",
+"team_score": 63,
+"opponent_score": 3,
+"contest_id": "1974426"
+},
+{
+"team_id": "499557",
+"date": "11/21/2020",
+"opponent_id": "499512",
+"opponent": "@ Alabama",
+"team_score": 3,
+"opponent_score": 63,
+"contest_id": "1974426"
+},
+{
+"team_id": "499543",
+"date": "11/28/2020",
+"opponent_id": "499557",
+"opponent": "Kentucky",
+"team_score": 34,
+"opponent_score": 10,
+"contest_id": "1974458"
+},
+{
+"team_id": "499557",
+"date": "11/28/2020",
+"opponent_id": "499543",
+"opponent": "@ Florida",
+"team_score": 10,
+"opponent_score": 34,
+"contest_id": "1974458"
+},
+{
+"team_id": "499512",
+"date": "11/28/2020",
+"opponent_id": "499518",
+"opponent": "Auburn",
+"team_score": 42,
+"opponent_score": 13,
+"contest_id": "1974462"
+},
+{
+"team_id": "499518",
+"date": "11/28/2020",
+"opponent_id": "499512",
+"opponent": "@ Alabama",
+"team_score": 13,
+"opponent_score": 42,
+"contest_id": "1974462"
+},
+{
+"team_id": "499543",
+"date": "12/05/2020",
+"opponent_id": "499612",
+"opponent": "@ Tennessee",
+"team_score": 31,
+"opponent_score": 19,
+"contest_id": "1974479"
+},
+{
+"team_id": "499612",
+"date": "12/05/2020",
+"opponent_id": "499543",
+"opponent": "Florida",
+"team_score": 19,
+"opponent_score": 31,
+"contest_id": "1974479"
+},
+{
+"team_id": "499537",
+"date": "12/12/2020",
+"opponent_id": "499542",
+"opponent": "@ Florida St.",
+"team_score": 35,
+"opponent_score": 56,
+"contest_id": "1974488"
+},
+{
+"team_id": "499542",
+"date": "12/12/2020",
+"opponent_id": "499537",
+"opponent": "Duke",
+"team_score": 56,
+"opponent_score": 35,
+"contest_id": "1974488"
+},
+{
+"team_id": "499512",
+"date": "12/12/2020",
+"opponent_id": "499517",
+"opponent": "@ Arkansas",
+"team_score": 52,
+"opponent_score": 3,
+"contest_id": "1974495"
+},
+{
+"team_id": "499517",
+"date": "12/12/2020",
+"opponent_id": "499512",
+"opponent": "Alabama",
+"team_score": 3,
+"opponent_score": 52,
+"contest_id": "1974495"
+},
+{
+"team_id": "499542",
+"date": "09/12/2020",
+"opponent_id": "499546",
+"opponent": "Georgia Tech",
+"team_score": 13,
+"opponent_score": 16,
+"contest_id": "1976169"
+},
+{
+"team_id": "499546",
+"date": "09/12/2020",
+"opponent_id": "499542",
+"opponent": "@ Florida St.",
+"team_score": 16,
+"opponent_score": 13,
+"contest_id": "1976169"
+},
+{
+"team_id": "499542",
+"date": "10/03/2020",
+"opponent_id": "499688",
+"opponent": "Jacksonville St.",
+"team_score": 41,
+"opponent_score": 24,
+"contest_id": "1976934"
+},
+{
+"team_id": "499688",
+"date": "10/03/2020",
+"opponent_id": "499542",
+"opponent": "@ Florida St.",
+"team_score": 24,
+"opponent_score": 41,
+"contest_id": "1976934"
+},
+{
+"team_id": "499542",
+"date": "10/10/2020",
+"opponent_id": "499586",
+"opponent": "@ Notre Dame",
+"team_score": 26,
+"opponent_score": 42,
+"contest_id": "1977898"
+},
+{
+"team_id": "499586",
+"date": "10/10/2020",
+"opponent_id": "499542",
+"opponent": "Florida St.",
+"team_score": 42,
+"opponent_score": 26,
+"contest_id": "1977898"
+},
+{
+"team_id": "499542",
+"date": "10/17/2020",
+"opponent_id": "499574",
+"opponent": "North Carolina",
+"team_score": 31,
+"opponent_score": 28,
+"contest_id": "1977899"
+},
+{
+"team_id": "499574",
+"date": "10/17/2020",
+"opponent_id": "499542",
+"opponent": "@ Florida St.",
+"team_score": 28,
+"opponent_score": 31,
+"contest_id": "1977899"
+},
+{
+"team_id": "499542",
+"date": "11/07/2020",
+"opponent_id": "499595",
+"opponent": "Pittsburgh",
+"team_score": 17,
+"opponent_score": 41,
+"contest_id": "1987088"
+},
+{
+"team_id": "499595",
+"date": "11/07/2020",
+"opponent_id": "499542",
+"opponent": "@ Florida St.",
+"team_score": 41,
+"opponent_score": 17,
+"contest_id": "1987088"
+},
+{
+"team_id": "499512",
+"date": "12/19/2020",
+"opponent_id": "499543",
+"opponent": "Florida @Atlanta, GA",
+"team_score": 52,
+"opponent_score": 46,
+"contest_id": "1994306"
+},
+{
+"team_id": "499543",
+"date": "12/19/2020",
+"opponent_id": "499512",
+"opponent": "Alabama @Atlanta, GA",
+"team_score": 46,
+"opponent_score": 52,
+"contest_id": "1994306"
+},
+{
+"team_id": "499512",
+"date": "01/01/2021",
+"opponent_id": "499586",
+"opponent": "#4 Notre Dame @Arlington, TX (College Football Playoff)",
+"team_score": 31,
+"opponent_score": 14,
+"contest_id": "1995959"
+},
+{
+"team_id": "499586",
+"date": "01/01/2021",
+"opponent_id": "499512",
+"opponent": "#1 Alabama @Arlington, TX (College Football Playoff)",
+"team_score": 14,
+"opponent_score": 31,
+"contest_id": "1995959"
+},
+{
+"team_id": "499512",
+"date": "01/11/2021",
+"opponent_id": "499587",
+"opponent": "#3 Ohio St. @Miami Gardens, FL (College Football Playoff)",
+"team_score": 52,
+"opponent_score": 24,
+"contest_id": "1995960"
+},
+{
+"team_id": "499587",
+"date": "01/11/2021",
+"opponent_id": "499512",
+"opponent": "#1 Alabama @Miami Gardens, FL (College Football Playoff)",
+"team_score": 24,
+"opponent_score": 52,
+"contest_id": "1995960"
+},
+{
+"team_id": "499543",
+"date": "12/30/2020",
+"opponent_id": "499590",
+"opponent": "Oklahoma @Arlington, TX (Bowl Games)",
+"team_score": 20,
+"opponent_score": 55,
+"contest_id": "1996505"
+},
+{
+"team_id": "499590",
+"date": "12/30/2020",
+"opponent_id": "499543",
+"opponent": "Florida @Arlington, TX (Bowl Games)",
+"team_score": 55,
+"opponent_score": 20,
+"contest_id": "1996505"
+}
+],
+"espn": [
+{
+"espn_game_id": "401234563",
+"game_date": "2020-09-12",
+"espn_home_id": "52",
+"espn_away_id": "59",
+"home_points": 13,
+"away_points": 16
+},
+{
+"espn_game_id": "401234593",
+"game_date": "2020-09-26",
+"espn_home_id": "2390",
+"espn_away_id": "52",
+"home_points": 52,
+"away_points": 10
+},
+{
+"espn_game_id": "401234606",
+"game_date": "2020-10-10",
+"espn_home_id": "87",
+"espn_away_id": "52",
+"home_points": 42,
+"away_points": 26
+},
+{
+"espn_game_id": "401234612",
+"game_date": "2020-10-17",
+"espn_home_id": "52",
+"espn_away_id": "153",
+"home_points": 31,
+"away_points": 28
+},
+{
+"espn_game_id": "401234619",
+"game_date": "2020-10-24",
+"espn_home_id": "97",
+"espn_away_id": "52",
+"home_points": 48,
+"away_points": 16
+},
+{
+"espn_game_id": "401234634",
+"game_date": "2020-11-07",
+"espn_home_id": "52",
+"espn_away_id": "221",
+"home_points": 17,
+"away_points": 41
+},
+{
+"espn_game_id": "401234639",
+"game_date": "2020-11-15",
+"espn_home_id": "152",
+"espn_away_id": "52",
+"home_points": 38,
+"away_points": 22
+},
+{
+"espn_game_id": "401236951",
+"game_date": "2020-09-26",
+"espn_home_id": "142",
+"espn_away_id": "333",
+"home_points": 19,
+"away_points": 38
+},
+{
+"espn_game_id": "401236952",
+"game_date": "2020-09-26",
+"espn_home_id": "145",
+"espn_away_id": "57",
+"home_points": 35,
+"away_points": 51
+},
+{
+"espn_game_id": "401237074",
+"game_date": "2020-12-20",
+"espn_home_id": "57",
+"espn_away_id": "333",
+"home_points": 46,
+"away_points": 52
+},
+{
+"espn_game_id": "401237093",
+"game_date": "2020-10-03",
+"espn_home_id": "333",
+"espn_away_id": "245",
+"home_points": 52,
+"away_points": 24
+},
+{
+"espn_game_id": "401237096",
+"game_date": "2020-10-03",
+"espn_home_id": "57",
+"espn_away_id": "2579",
+"home_points": 38,
+"away_points": 24
+},
+{
+"espn_game_id": "401237100",
+"game_date": "2020-10-10",
+"espn_home_id": "145",
+"espn_away_id": "333",
+"home_points": 48,
+"away_points": 63
+},
+{
+"espn_game_id": "401237102",
+"game_date": "2020-10-10",
+"espn_home_id": "245",
+"espn_away_id": "57",
+"home_points": 41,
+"away_points": 38
+},
+{
+"espn_game_id": "401237107",
+"game_date": "2020-10-18",
+"espn_home_id": "333",
+"espn_away_id": "61",
+"home_points": 41,
+"away_points": 24
+},
+{
+"espn_game_id": "401237114",
+"game_date": "2020-10-24",
+"espn_home_id": "2633",
+"espn_away_id": "333",
+"home_points": 17,
+"away_points": 48
+},
+{
+"espn_game_id": "401237116",
+"game_date": "2020-10-31",
+"espn_home_id": "57",
+"espn_away_id": "142",
+"home_points": 41,
+"away_points": 17
+},
+{
+"espn_game_id": "401237119",
+"game_date": "2020-10-31",
+"espn_home_id": "333",
+"espn_away_id": "344",
+"home_points": 41,
+"away_points": 0
+},
+{
+"espn_game_id": "401237125",
+"game_date": "2020-11-07",
+"espn_home_id": "61",
+"espn_away_id": "57",
+"home_points": 28,
+"away_points": 44
+},
+{
+"espn_game_id": "401237129",
+"game_date": "2020-11-15",
+"espn_home_id": "57",
+"espn_away_id": "8",
+"home_points": 63,
+"away_points": 35
+},
+{
+"espn_game_id": "401237135",
+"game_date": "2020-11-21",
+"espn_home_id": "333",
+"espn_away_id": "96",
+"home_points": 63,
+"away_points": 3
+},
+{
+"espn_game_id": "401237138",
+"game_date": "2020-11-21",
+"espn_home_id": "238",
+"espn_away_id": "57",
+"home_points": 17,
+"away_points": 38
+},
+{
+"espn_game_id": "401237142",
+"game_date": "2020-11-28",
+"espn_home_id": "333",
+"espn_away_id": "2",
+"home_points": 42,
+"away_points": 13
+},
+{
+"espn_game_id": "401237144",
+"game_date": "2020-11-28",
+"espn_home_id": "57",
+"espn_away_id": "96",
+"home_points": 34,
+"away_points": 10
+},
+{
+"espn_game_id": "401237151",
+"game_date": "2020-12-05",
+"espn_home_id": "2633",
+"espn_away_id": "57",
+"home_points": 19,
+"away_points": 31
+},
+{
+"espn_game_id": "401238034",
+"game_date": "2020-10-03",
+"espn_home_id": "52",
+"espn_away_id": "55",
+"home_points": 41,
+"away_points": 24
+},
+{
+"espn_game_id": "401240152",
+"game_date": "2021-01-01",
+"espn_home_id": "333",
+"espn_away_id": "87",
+"home_points": 31,
+"away_points": 14
+},
+{
+"espn_game_id": "401240174",
+"game_date": "2021-01-12",
+"espn_home_id": "333",
+"espn_away_id": "194",
+"home_points": 52,
+"away_points": 24
+},
+{
+"espn_game_id": "401251100",
+"game_date": "2020-12-13",
+"espn_home_id": "57",
+"espn_away_id": "99",
+"home_points": 34,
+"away_points": 37
+},
+{
+"espn_game_id": "401256194",
+"game_date": "2020-12-31",
+"espn_home_id": "201",
+"espn_away_id": "57",
+"home_points": 55,
+"away_points": 20
+},
+{
+"espn_game_id": "401265817",
+"game_date": "2020-12-06",
+"espn_home_id": "99",
+"espn_away_id": "333",
+"home_points": 17,
+"away_points": 55
+},
+{
+"espn_game_id": "401266694",
+"game_date": "2020-12-12",
+"espn_home_id": "52",
+"espn_away_id": "150",
+"home_points": 56,
+"away_points": 35
+},
+{
+"espn_game_id": "401267164",
+"game_date": "2020-12-12",
+"espn_home_id": "8",
+"espn_away_id": "333",
+"home_points": 3,
+"away_points": 52
+}
+],
+"gaps": [],
+"expected": {
+"1974084": null,
+"1974143": "401234593",
+"1974149": "401236951",
+"1974150": "401236952",
+"1974185": "401237096",
+"1974188": "401237093",
+"1974197": null,
+"1974222": "401237100",
+"1974224": "401237102",
+"1974255": "401251100",
+"1974258": "401237107",
+"1974275": "401237114",
+"1974276": "401234619",
+"1974294": "401237116",
+"1974325": "401237119",
+"1974370": "401237125",
+"1974378": "401234639",
+"1974393": "401237129",
+"1974396": "401265817",
+"1974425": "401237138",
+"1974426": "401237135",
+"1974458": "401237144",
+"1974462": "401237142",
+"1974479": "401237151",
+"1974488": "401266694",
+"1974495": "401267164",
+"1976169": "401234563",
+"1976934": "401238034",
+"1977898": "401234606",
+"1977899": "401234612",
+"1987088": "401234634",
+"1994306": "401237074",
+"1995959": "401240152",
+"1995960": "401240174",
+"1996505": "401256194"
+}
+},
+"2024": {
+"ncaa": [
+{
+"team_id": "557426",
+"date": "08/31/2023",
+"opponent_id": "557569",
+"opponent": "@ Nicholls",
+"team_score": 38,
+"opponent_score": 24,
+"contest_id": "3150919"
+},
+{
+"team_id": "557569",
+"date": "08/31/2023",
+"opponent_id": "557426",
+"opponent": "Sacramento St.",
+"team_score": 24,
+"opponent_score": 38,
+"contest_id": "3150919"
+},
+{
+"team_id": "557426",
+"date": "09/09/2023",
+"opponent_id": "557584",
+"opponent": "East Texas A&M",
+"team_score": 34,
+"opponent_score": 6,
+"contest_id": "3151213"
+},
+{
+"team_id": "557584",
+"date": "09/09/2023",
+"opponent_id": "557426",
+"opponent": "@ Sacramento St.",
+"team_score": 6,
+"opponent_score": 34,
+"contest_id": "3151213"
+},
+{
+"team_id": "557121",
+"date": "09/09/2023",
+"opponent_id": "557569",
+"opponent": "Nicholls",
+"team_score": 41,
+"opponent_score": 6,
+"contest_id": "3151455"
+},
+{
+"team_id": "557569",
+"date": "09/09/2023",
+"opponent_id": "557121",
+"opponent": "@ TCU",
+"team_score": 6,
+"opponent_score": 41,
+"contest_id": "3151455"
+},
+{
+"team_id": "557116",
+"date": "09/16/2023",
+"opponent_id": "557426",
+"opponent": "Sacramento St.",
+"team_score": 23,
+"opponent_score": 30,
+"contest_id": "3151677"
+},
+{
+"team_id": "557426",
+"date": "09/16/2023",
+"opponent_id": "557116",
+"opponent": "@ Stanford",
+"team_score": 30,
+"opponent_score": 23,
+"contest_id": "3151677"
+},
+{
+"team_id": "557148",
+"date": "09/23/2023",
+"opponent_id": "557569",
+"opponent": "Nicholls",
+"team_score": 36,
+"opponent_score": 7,
+"contest_id": "3151794"
+},
+{
+"team_id": "557569",
+"date": "09/23/2023",
+"opponent_id": "557148",
+"opponent": "@ Tulane",
+"team_score": 7,
+"opponent_score": 36,
+"contest_id": "3151794"
+},
+{
+"team_id": "557391",
+"date": "09/23/2023",
+"opponent_id": "557426",
+"opponent": "Sacramento St.",
+"team_score": 36,
+"opponent_score": 27,
+"contest_id": "3151889"
+},
+{
+"team_id": "557426",
+"date": "09/23/2023",
+"opponent_id": "557391",
+"opponent": "@ Idaho",
+"team_score": 27,
+"opponent_score": 36,
+"contest_id": "3151889"
+},
+{
+"team_id": "557426",
+"date": "09/30/2023",
+"opponent_id": "557595",
+"opponent": "Northern Ariz.",
+"team_score": 31,
+"opponent_score": 30,
+"contest_id": "3152323"
+},
+{
+"team_id": "557595",
+"date": "09/30/2023",
+"opponent_id": "557426",
+"opponent": "@ Sacramento St.",
+"team_score": 30,
+"opponent_score": 31,
+"contest_id": "3152323"
+},
+{
+"team_id": "557540",
+"date": "09/30/2023",
+"opponent_id": "557569",
+"opponent": "Nicholls",
+"team_score": 10,
+"opponent_score": 31,
+"contest_id": "3152339"
+},
+{
+"team_id": "557569",
+"date": "09/30/2023",
+"opponent_id": "557540",
+"opponent": "@ McNeese",
+"team_score": 31,
+"opponent_score": 10,
+"contest_id": "3152339"
+},
+{
+"team_id": "557506",
+"date": "10/07/2023",
+"opponent_id": "557569",
+"opponent": "@ Nicholls",
+"team_score": 7,
+"opponent_score": 38,
+"contest_id": "3152370"
+},
+{
+"team_id": "557569",
+"date": "10/07/2023",
+"opponent_id": "557506",
+"opponent": "Houston Christian",
+"team_score": 38,
+"opponent_score": 7,
+"contest_id": "3152370"
+},
+{
+"team_id": "557426",
+"date": "10/14/2023",
+"opponent_id": "557599",
+"opponent": "@ Northern Colo.",
+"team_score": 21,
+"opponent_score": 13,
+"contest_id": "3152668"
+},
+{
+"team_id": "557599",
+"date": "10/14/2023",
+"opponent_id": "557426",
+"opponent": "Sacramento St.",
+"team_score": 13,
+"opponent_score": 21,
+"contest_id": "3152668"
+},
+{
+"team_id": "557569",
+"date": "10/21/2023",
+"opponent_id": "557584",
+"opponent": "@ East Texas A&M",
+"team_score": 27,
+"opponent_score": 7,
+"contest_id": "3153169"
+},
+{
+"team_id": "557584",
+"date": "10/21/2023",
+"opponent_id": "557569",
+"opponent": "Nicholls",
+"team_score": 7,
+"opponent_score": 27,
+"contest_id": "3153169"
+},
+{
+"team_id": "557426",
+"date": "10/21/2023",
+"opponent_id": "557552",
+"opponent": "Montana St.",
+"team_score": 30,
+"opponent_score": 42,
+"contest_id": "3153214"
+},
+{
+"team_id": "557552",
+"date": "10/21/2023",
+"opponent_id": "557426",
+"opponent": "@ Sacramento St.",
+"team_score": 42,
+"opponent_score": 30,
+"contest_id": "3153214"
+},
+{
+"team_id": "557569",
+"date": "10/28/2023",
+"opponent_id": "557664",
+"opponent": "Southeast Mo. St.",
+"team_score": 31,
+"opponent_score": 35,
+"contest_id": "3153250"
+},
+{
+"team_id": "557664",
+"date": "10/28/2023",
+"opponent_id": "557569",
+"opponent": "@ Nicholls",
+"team_score": 35,
+"opponent_score": 31,
+"contest_id": "3153250"
+},
+{
+"team_id": "557426",
+"date": "10/28/2023",
+"opponent_id": "557512",
+"opponent": "Idaho St.",
+"team_score": 51,
+"opponent_score": 16,
+"contest_id": "3153265"
+},
+{
+"team_id": "557512",
+"date": "10/28/2023",
+"opponent_id": "557426",
+"opponent": "@ Sacramento St.",
+"team_score": 16,
+"opponent_score": 51,
+"contest_id": "3153265"
+},
+{
+"team_id": "557569",
+"date": "11/04/2023",
+"opponent_id": "557746",
+"opponent": "@ UIW",
+"team_score": 45,
+"opponent_score": 32,
+"contest_id": "3153796"
+},
+{
+"team_id": "557746",
+"date": "11/04/2023",
+"opponent_id": "557569",
+"opponent": "Nicholls",
+"team_score": 32,
+"opponent_score": 45,
+"contest_id": "3153796"
+},
+{
+"team_id": "557426",
+"date": "11/04/2023",
+"opponent_id": "557555",
+"opponent": "@ Montana",
+"team_score": 7,
+"opponent_score": 34,
+"contest_id": "3153818"
+},
+{
+"team_id": "557555",
+"date": "11/04/2023",
+"opponent_id": "557426",
+"opponent": "Sacramento St.",
+"team_score": 34,
+"opponent_score": 7,
+"contest_id": "3153818"
+},
+{
+"team_id": "557528",
+"date": "11/11/2023",
+"opponent_id": "557569",
+"opponent": "@ Nicholls",
+"team_score": 24,
+"opponent_score": 37,
+"contest_id": "3153868"
+},
+{
+"team_id": "557569",
+"date": "11/11/2023",
+"opponent_id": "557528",
+"opponent": "Lamar University",
+"team_score": 37,
+"opponent_score": 24,
+"contest_id": "3153868"
+},
+{
+"team_id": "557423",
+"date": "11/11/2023",
+"opponent_id": "557426",
+"opponent": "@ Sacramento St.",
+"team_score": 30,
+"opponent_score": 41,
+"contest_id": "3153887"
+},
+{
+"team_id": "557426",
+"date": "11/11/2023",
+"opponent_id": "557423",
+"opponent": "Cal Poly",
+"team_score": 41,
+"opponent_score": 30,
+"contest_id": "3153887"
+},
+{
+"team_id": "557569",
+"date": "11/16/2023",
+"opponent_id": "557668",
+"opponent": "@ Southeastern La.",
+"team_score": 21,
+"opponent_score": 16,
+"contest_id": "3154122"
+},
+{
+"team_id": "557668",
+"date": "11/16/2023",
+"opponent_id": "557569",
+"opponent": "Nicholls",
+"team_score": 16,
+"opponent_score": 21,
+"contest_id": "3154122"
+},
+{
+"team_id": "557426",
+"date": "11/18/2023",
+"opponent_id": "557429",
+"opponent": "@ UC Davis",
+"team_score": 21,
+"opponent_score": 31,
+"contest_id": "3154223"
+},
+{
+"team_id": "557429",
+"date": "11/18/2023",
+"opponent_id": "557426",
+"opponent": "Sacramento St.",
+"team_score": 31,
+"opponent_score": 21,
+"contest_id": "3154223"
+},
+{
+"team_id": "557426",
+"date": "12/02/2023",
+"opponent_id": "557661",
+"opponent": "@ #3 South Dakota 2023 FCS Football Championship",
+"team_score": 24,
+"opponent_score": 34,
+"contest_id": "4472070"
+},
+{
+"team_id": "557661",
+"date": "12/02/2023",
+"opponent_id": "557426",
+"opponent": "Sacramento St. 2023 FCS Football Championship",
+"team_score": 34,
+"opponent_score": 24,
+"contest_id": "4472070"
+},
+{
+"team_id": "557569",
+"date": "11/25/2023",
+"opponent_id": "557671",
+"opponent": "@ Southern Ill. 2023 FCS Football Championship",
+"team_score": 0,
+"opponent_score": 35,
+"contest_id": "4472077"
+},
+{
+"team_id": "557671",
+"date": "11/25/2023",
+"opponent_id": "557569",
+"opponent": "Nicholls 2023 FCS Football Championship",
+"team_score": 35,
+"opponent_score": 0,
+"contest_id": "4472077"
+},
+{
+"team_id": "557426",
+"date": "11/25/2023",
+"opponent_id": "557590",
+"opponent": "@ North Dakota 2023 FCS Football Championship",
+"team_score": 42,
+"opponent_score": 35,
+"contest_id": "4472078"
+},
+{
+"team_id": "557590",
+"date": "11/25/2023",
+"opponent_id": "557426",
+"opponent": "Sacramento St. 2023 FCS Football Championship",
+"team_score": 35,
+"opponent_score": 42,
+"contest_id": "4472078"
+}
+],
+"espn": [
+{
+"espn_game_id": "401524010",
+"game_date": "2023-09-17",
+"espn_home_id": "24",
+"espn_away_id": "16",
+"home_points": 23,
+"away_points": 30
+},
+{
+"espn_game_id": "401525832",
+"game_date": "2023-09-10",
+"espn_home_id": "2628",
+"espn_away_id": "2447",
+"home_points": 41,
+"away_points": 6
+},
+{
+"espn_game_id": "401525904",
+"game_date": "2023-11-26",
+"espn_home_id": "2306",
+"espn_away_id": "66",
+"home_points": 35,
+"away_points": 42
+},
+{
+"espn_game_id": "401531349",
+"game_date": "2023-09-23",
+"espn_home_id": "2655",
+"espn_away_id": "2447",
+"home_points": 36,
+"away_points": 7
+},
+{
+"espn_game_id": "401540051",
+"game_date": "2023-10-14",
+"espn_home_id": "172",
+"espn_away_id": "2083",
+"home_points": 13,
+"away_points": 21
+},
+{
+"espn_game_id": "401540233",
+"game_date": "2023-11-11",
+"espn_home_id": "16",
+"espn_away_id": "13",
+"home_points": 41,
+"away_points": 30
+},
+{
+"espn_game_id": "401540245",
+"game_date": "2023-09-23",
+"espn_home_id": "70",
+"espn_away_id": "16",
+"home_points": 36,
+"away_points": 27
+},
+{
+"espn_game_id": "401540255",
+"game_date": "2023-10-29",
+"espn_home_id": "16",
+"espn_away_id": "304",
+"home_points": 51,
+"away_points": 16
+},
+{
+"espn_game_id": "401540263",
+"game_date": "2023-11-05",
+"espn_home_id": "149",
+"espn_away_id": "16",
+"home_points": 34,
+"away_points": 7
+},
+{
+"espn_game_id": "401540270",
+"game_date": "2023-10-22",
+"espn_home_id": "16",
+"espn_away_id": "147",
+"home_points": 30,
+"away_points": 42
+},
+{
+"espn_game_id": "401540273",
+"game_date": "2023-10-01",
+"espn_home_id": "16",
+"espn_away_id": "2464",
+"home_points": 31,
+"away_points": 30
+},
+{
+"espn_game_id": "401540281",
+"game_date": "2023-10-14",
+"espn_home_id": "2458",
+"espn_away_id": "16",
+"home_points": 13,
+"away_points": 21
+},
+{
+"espn_game_id": "401540285",
+"game_date": "2023-09-02",
+"espn_home_id": "2447",
+"espn_away_id": "16",
+"home_points": 24,
+"away_points": 38
+},
+{
+"espn_game_id": "401540286",
+"game_date": "2023-09-10",
+"espn_home_id": "16",
+"espn_away_id": "2837",
+"home_points": 34,
+"away_points": 6
+},
+{
+"espn_game_id": "401540287",
+"game_date": "2023-11-18",
+"espn_home_id": "302",
+"espn_away_id": "16",
+"home_points": 31,
+"away_points": 21
+},
+{
+"espn_game_id": "401540358",
+"game_date": "2023-10-07",
+"espn_home_id": "2447",
+"espn_away_id": "2277",
+"home_points": 38,
+"away_points": 7
+},
+{
+"espn_game_id": "401540364",
+"game_date": "2023-10-07",
+"espn_home_id": "233",
+"espn_away_id": "93",
+"home_points": 38,
+"away_points": 7
+},
+{
+"espn_game_id": "401540381",
+"game_date": "2023-11-11",
+"espn_home_id": "2447",
+"espn_away_id": "2320",
+"home_points": 37,
+"away_points": 24
+},
+{
+"espn_game_id": "401540391",
+"game_date": "2023-10-01",
+"espn_home_id": "2377",
+"espn_away_id": "2447",
+"home_points": 10,
+"away_points": 31
+},
+{
+"espn_game_id": "401540437",
+"game_date": "2023-11-17",
+"espn_home_id": "2545",
+"espn_away_id": "2447",
+"home_points": 16,
+"away_points": 21
+},
+{
+"espn_game_id": "401540440",
+"game_date": "2023-10-21",
+"espn_home_id": "2837",
+"espn_away_id": "2447",
+"home_points": 7,
+"away_points": 27
+},
+{
+"espn_game_id": "401540501",
+"game_date": "2023-10-28",
+"espn_home_id": "2447",
+"espn_away_id": "2546",
+"home_points": 31,
+"away_points": 35
+},
+{
+"espn_game_id": "401540606",
+"game_date": "2023-09-30",
+"espn_home_id": "399",
+"espn_away_id": "222",
+"home_points": 31,
+"away_points": 10
+},
+{
+"espn_game_id": "401540691",
+"game_date": "2023-10-28",
+"espn_home_id": "2304",
+"espn_away_id": "2736",
+"home_points": 35,
+"away_points": 31
+},
+{
+"espn_game_id": "401541007",
+"game_date": "2023-10-14",
+"espn_home_id": "2071",
+"espn_away_id": "209",
+"home_points": 13,
+"away_points": 21
+},
+{
+"espn_game_id": "401544202",
+"game_date": "2023-11-04",
+"espn_home_id": "2916",
+"espn_away_id": "2447",
+"home_points": 32,
+"away_points": 45
+},
+{
+"espn_game_id": "401549725",
+"game_date": "2023-10-07",
+"espn_home_id": "2776",
+"espn_away_id": "2557",
+"home_points": 38,
+"away_points": 7
+},
+{
+"espn_game_id": "401558740",
+"game_date": "2023-10-07",
+"espn_home_id": "2487",
+"espn_away_id": "126086",
+"home_points": 38,
+"away_points": 7
+},
+{
+"espn_game_id": "401614602",
+"game_date": "2023-11-25",
+"espn_home_id": "79",
+"espn_away_id": "2447",
+"home_points": 35,
+"away_points": 0
+},
+{
+"espn_game_id": "401614603",
+"game_date": "2023-11-25",
+"espn_home_id": "155",
+"espn_away_id": "16",
+"home_points": 35,
+"away_points": 42
+},
+{
+"espn_game_id": "401615819",
+"game_date": "2023-12-02",
+"espn_home_id": "233",
+"espn_away_id": "16",
+"home_points": 34,
+"away_points": 24
+}
+],
+"gaps": [],
+"expected": {
+"3150919": "401540285",
+"3151213": "401540286",
+"3151455": "401525832",
+"3151677": "401524010",
+"3151794": "401531349",
+"3151889": "401540245",
+"3152323": "401540273",
+"3152339": "401540391",
+"3152370": "401540358",
+"3152668": "401540281",
+"3153169": "401540440",
+"3153214": "401540270",
+"3153250": "401540501",
+"3153265": "401540255",
+"3153796": "401544202",
+"3153818": "401540263",
+"3153868": "401540381",
+"3153887": "401540233",
+"3154122": "401540437",
+"3154223": "401540287",
+"4472070": "401615819",
+"4472077": "401614602",
+"4472078": "401614603"
+}
+},
+"2026": {
+"ncaa": [
+{
+"team_id": "606010",
+"date": "08/30/2025",
+"opponent_id": "606049",
+"opponent": "@ Tulane",
+"team_score": 3,
+"opponent_score": 23,
+"contest_id": "6386363"
+},
+{
+"team_id": "606049",
+"date": "08/30/2025",
+"opponent_id": "606010",
+"opponent": "Northwestern",
+"team_score": 23,
+"opponent_score": 3,
+"contest_id": "6386363"
+},
+{
+"team_id": "605995",
+"date": "11/22/2025",
+"opponent_id": "606010",
+"opponent": "@ Northwestern",
+"team_score": 35,
+"opponent_score": 38,
+"contest_id": "6389235"
+},
+{
+"team_id": "606010",
+"date": "11/22/2025",
+"opponent_id": "605995",
+"opponent": "Minnesota",
+"team_score": 38,
+"opponent_score": 35,
+"contest_id": "6389235"
+},
+{
+"team_id": "606214",
+"date": "11/22/2025",
+"opponent_id": "606217",
+"opponent": "Western Caro.",
+"team_score": 6,
+"opponent_score": 48,
+"contest_id": "6394202"
+},
+{
+"team_id": "606217",
+"date": "11/22/2025",
+"opponent_id": "606214",
+"opponent": "@ VMI",
+"team_score": 48,
+"opponent_score": 6,
+"contest_id": "6394202"
+},
+{
+"team_id": "606010",
+"date": "10/18/2025",
+"opponent_id": "606021",
+"opponent": "Purdue",
+"team_score": 19,
+"opponent_score": 0,
+"contest_id": "6395032"
+},
+{
+"team_id": "606021",
+"date": "10/18/2025",
+"opponent_id": "606010",
+"opponent": "@ Northwestern",
+"team_score": 0,
+"opponent_score": 19,
+"contest_id": "6395032"
+},
+{
+"team_id": "606214",
+"date": "11/08/2025",
+"opponent_id": "606228",
+"opponent": "Wofford",
+"team_score": 10,
+"opponent_score": 52,
+"contest_id": "6395107"
+},
+{
+"team_id": "606228",
+"date": "11/08/2025",
+"opponent_id": "606214",
+"opponent": "@ VMI",
+"team_score": 52,
+"opponent_score": 10,
+"contest_id": "6395107"
+},
+{
+"team_id": "606010",
+"date": "09/13/2025",
+"opponent_id": "606018",
+"opponent": "Oregon",
+"team_score": 14,
+"opponent_score": 34,
+"contest_id": "6403200"
+},
+{
+"team_id": "606018",
+"date": "09/13/2025",
+"opponent_id": "606010",
+"opponent": "@ Northwestern",
+"team_score": 34,
+"opponent_score": 14,
+"contest_id": "6403200"
+},
+{
+"team_id": "606010",
+"date": "09/05/2025",
+"opponent_id": "606218",
+"opponent": "Western Ill.",
+"team_score": 42,
+"opponent_score": 7,
+"contest_id": "6403984"
+},
+{
+"team_id": "606218",
+"date": "09/05/2025",
+"opponent_id": "606010",
+"opponent": "@ Northwestern",
+"team_score": 7,
+"opponent_score": 42,
+"contest_id": "6403984"
+},
+{
+"team_id": "606008",
+"date": "10/04/2025",
+"opponent_id": "606010",
+"opponent": "@ Northwestern",
+"team_score": 7,
+"opponent_score": 42,
+"contest_id": "6404063"
+},
+{
+"team_id": "606010",
+"date": "10/04/2025",
+"opponent_id": "606008",
+"opponent": "ULM",
+"team_score": 42,
+"opponent_score": 7,
+"contest_id": "6404063"
+},
+{
+"team_id": "606161",
+"date": "10/25/2025",
+"opponent_id": "606214",
+"opponent": "VMI",
+"team_score": 62,
+"opponent_score": 0,
+"contest_id": "6409600"
+},
+{
+"team_id": "606214",
+"date": "10/25/2025",
+"opponent_id": "606161",
+"opponent": "@ Mercer",
+"team_score": 0,
+"opponent_score": 62,
+"contest_id": "6409600"
+},
+{
+"team_id": "606053",
+"date": "08/30/2025",
+"opponent_id": "606214",
+"opponent": "VMI",
+"team_score": 52,
+"opponent_score": 7,
+"contest_id": "6409720"
+},
+{
+"team_id": "606214",
+"date": "08/30/2025",
+"opponent_id": "606053",
+"opponent": "@ Navy",
+"team_score": 7,
+"opponent_score": 52,
+"contest_id": "6409720"
+},
+{
+"team_id": "606214",
+"date": "09/06/2025",
+"opponent_id": "606602",
+"opponent": "Ferrum",
+"team_score": 42,
+"opponent_score": 7,
+"contest_id": "6409730"
+},
+{
+"team_id": "606214",
+"date": "09/13/2025",
+"opponent_id": "606248",
+"opponent": "@ Bucknell",
+"team_score": 28,
+"opponent_score": 35,
+"contest_id": "6409750"
+},
+{
+"team_id": "606248",
+"date": "09/13/2025",
+"opponent_id": "606214",
+"opponent": "VMI",
+"team_score": 35,
+"opponent_score": 28,
+"contest_id": "6409750"
+},
+{
+"team_id": "606188",
+"date": "09/20/2025",
+"opponent_id": "606214",
+"opponent": "VMI",
+"team_score": 38,
+"opponent_score": 14,
+"contest_id": "6409756"
+},
+{
+"team_id": "606214",
+"date": "09/20/2025",
+"opponent_id": "606188",
+"opponent": "@ Richmond",
+"team_score": 14,
+"opponent_score": 38,
+"contest_id": "6409756"
+},
+{
+"team_id": "606208",
+"date": "10/04/2025",
+"opponent_id": "606214",
+"opponent": "@ VMI",
+"team_score": 21,
+"opponent_score": 14,
+"contest_id": "6409789"
+},
+{
+"team_id": "606214",
+"date": "10/04/2025",
+"opponent_id": "606208",
+"opponent": "Chattanooga",
+"team_score": 14,
+"opponent_score": 21,
+"contest_id": "6409789"
+},
+{
+"team_id": "606137",
+"date": "10/11/2025",
+"opponent_id": "606214",
+"opponent": "VMI",
+"team_score": 45,
+"opponent_score": 10,
+"contest_id": "6409798"
+},
+{
+"team_id": "606214",
+"date": "10/11/2025",
+"opponent_id": "606137",
+"opponent": "@ ETSU",
+"team_score": 10,
+"opponent_score": 45,
+"contest_id": "6409798"
+},
+{
+"team_id": "606192",
+"date": "10/18/2025",
+"opponent_id": "606214",
+"opponent": "@ VMI",
+"team_score": 24,
+"opponent_score": 22,
+"contest_id": "6409809"
+},
+{
+"team_id": "606214",
+"date": "10/18/2025",
+"opponent_id": "606192",
+"opponent": "Samford",
+"team_score": 22,
+"opponent_score": 24,
+"contest_id": "6409809"
+},
+{
+"team_id": "606126",
+"date": "11/01/2025",
+"opponent_id": "606214",
+"opponent": "VMI",
+"team_score": 35,
+"opponent_score": 24,
+"contest_id": "6409819"
+},
+{
+"team_id": "606214",
+"date": "11/01/2025",
+"opponent_id": "606126",
+"opponent": "@ The Citadel",
+"team_score": 24,
+"opponent_score": 35,
+"contest_id": "6409819"
+},
+{
+"team_id": "606143",
+"date": "11/15/2025",
+"opponent_id": "606214",
+"opponent": "VMI",
+"team_score": 32,
+"opponent_score": 14,
+"contest_id": "6409832"
+},
+{
+"team_id": "606214",
+"date": "11/15/2025",
+"opponent_id": "606143",
+"opponent": "@ Furman",
+"team_score": 14,
+"opponent_score": 32,
+"contest_id": "6409832"
+},
+{
+"team_id": "606010",
+"date": "11/29/2025",
+"opponent_id": "606108",
+"opponent": "@ Illinois",
+"team_score": 13,
+"opponent_score": 20,
+"contest_id": "6412825"
+},
+{
+"team_id": "606108",
+"date": "11/29/2025",
+"opponent_id": "606010",
+"opponent": "Northwestern",
+"team_score": 20,
+"opponent_score": 13,
+"contest_id": "6412825"
+},
+{
+"team_id": "606001",
+"date": "10/25/2025",
+"opponent_id": "606010",
+"opponent": "Northwestern",
+"team_score": 28,
+"opponent_score": 21,
+"contest_id": "6414836"
+},
+{
+"team_id": "606010",
+"date": "10/25/2025",
+"opponent_id": "606001",
+"opponent": "@ Nebraska",
+"team_score": 21,
+"opponent_score": 28,
+"contest_id": "6414836"
+},
+{
+"team_id": "605993",
+"date": "11/15/2025",
+"opponent_id": "606010",
+"opponent": "@ Northwestern",
+"team_score": 24,
+"opponent_score": 22,
+"contest_id": "6415383"
+},
+{
+"team_id": "606010",
+"date": "11/15/2025",
+"opponent_id": "605993",
+"opponent": "Michigan",
+"team_score": 22,
+"opponent_score": 24,
+"contest_id": "6415383"
+},
+{
+"team_id": "606010",
+"date": "09/27/2025",
+"opponent_id": "606086",
+"opponent": "UCLA",
+"team_score": 17,
+"opponent_score": 14,
+"contest_id": "6416019"
+},
+{
+"team_id": "606086",
+"date": "09/27/2025",
+"opponent_id": "606010",
+"opponent": "@ Northwestern",
+"team_score": 14,
+"opponent_score": 17,
+"contest_id": "6416019"
+},
+{
+"team_id": "606010",
+"date": "10/11/2025",
+"opponent_id": "606019",
+"opponent": "@ Penn St.",
+"team_score": 22,
+"opponent_score": 21,
+"contest_id": "6416103"
+},
+{
+"team_id": "606019",
+"date": "10/11/2025",
+"opponent_id": "606010",
+"opponent": "Northwestern",
+"team_score": 21,
+"opponent_score": 22,
+"contest_id": "6416103"
+},
+{
+"team_id": "606010",
+"date": "11/07/2025",
+"opponent_id": "606032",
+"opponent": "@ Southern California",
+"team_score": 17,
+"opponent_score": 38,
+"contest_id": "6416141"
+},
+{
+"team_id": "606032",
+"date": "11/07/2025",
+"opponent_id": "606010",
+"opponent": "Northwestern",
+"team_score": 38,
+"opponent_score": 17,
+"contest_id": "6416141"
+},
+{
+"team_id": "606010",
+"date": "12/26/2025",
+"opponent_id": "606088",
+"opponent": "Central Mich. @Detroit, MI",
+"team_score": 34,
+"opponent_score": 7,
+"contest_id": "6501757"
+},
+{
+"team_id": "606088",
+"date": "12/26/2025",
+"opponent_id": "606010",
+"opponent": "Northwestern @Detroit, MI",
+"team_score": 7,
+"opponent_score": 34,
+"contest_id": "6501757"
+}
+],
+"espn": [
+{
+"espn_game_id": "401752666",
+"game_date": "2025-08-30",
+"espn_home_id": "8",
+"espn_away_id": "2010",
+"home_points": 52,
+"away_points": 7
+},
+{
+"espn_game_id": "401752763",
+"game_date": "2025-11-08",
+"espn_home_id": "142",
+"espn_away_id": "245",
+"home_points": 17,
+"away_points": 38
+},
+{
+"espn_game_id": "401752803",
+"game_date": "2025-08-30",
+"espn_home_id": "2655",
+"espn_away_id": "77",
+"home_points": 23,
+"away_points": 3
+},
+{
+"espn_game_id": "401752817",
+"game_date": "2025-09-05",
+"espn_home_id": "77",
+"espn_away_id": "2710",
+"home_points": 42,
+"away_points": 7
+},
+{
+"espn_game_id": "401752831",
+"game_date": "2025-09-13",
+"espn_home_id": "77",
+"espn_away_id": "2483",
+"home_points": 14,
+"away_points": 34
+},
+{
+"espn_game_id": "401752851",
+"game_date": "2025-09-27",
+"espn_home_id": "77",
+"espn_away_id": "26",
+"home_points": 17,
+"away_points": 14
+},
+{
+"espn_game_id": "401752858",
+"game_date": "2025-10-04",
+"espn_home_id": "77",
+"espn_away_id": "2433",
+"home_points": 42,
+"away_points": 7
+},
+{
+"espn_game_id": "401752866",
+"game_date": "2025-10-11",
+"espn_home_id": "213",
+"espn_away_id": "77",
+"home_points": 21,
+"away_points": 22
+},
+{
+"espn_game_id": "401752874",
+"game_date": "2025-10-18",
+"espn_home_id": "77",
+"espn_away_id": "2509",
+"home_points": 19,
+"away_points": 0
+},
+{
+"espn_game_id": "401752883",
+"game_date": "2025-10-25",
+"espn_home_id": "158",
+"espn_away_id": "77",
+"home_points": 28,
+"away_points": 21
+},
+{
+"espn_game_id": "401752896",
+"game_date": "2025-11-08",
+"espn_home_id": "30",
+"espn_away_id": "77",
+"home_points": 38,
+"away_points": 17
+},
+{
+"espn_game_id": "401752905",
+"game_date": "2025-11-15",
+"espn_home_id": "77",
+"espn_away_id": "130",
+"home_points": 22,
+"away_points": 24
+},
+{
+"espn_game_id": "401752909",
+"game_date": "2025-11-22",
+"espn_home_id": "77",
+"espn_away_id": "135",
+"home_points": 38,
+"away_points": 35
+},
+{
+"espn_game_id": "401752922",
+"game_date": "2025-11-30",
+"espn_home_id": "356",
+"espn_away_id": "77",
+"home_points": 20,
+"away_points": 13
+},
+{
+"espn_game_id": "401756966",
+"game_date": "2025-11-29",
+"espn_home_id": "197",
+"espn_away_id": "66",
+"home_points": 13,
+"away_points": 20
+},
+{
+"espn_game_id": "401760395",
+"game_date": "2025-10-19",
+"espn_home_id": "167",
+"espn_away_id": "2440",
+"home_points": 24,
+"away_points": 22
+},
+{
+"espn_game_id": "401762434",
+"game_date": "2025-08-30",
+"espn_home_id": "2426",
+"espn_away_id": "2678",
+"home_points": 52,
+"away_points": 7
+},
+{
+"espn_game_id": "401762848",
+"game_date": "2025-10-25",
+"espn_home_id": "2199",
+"espn_away_id": "195",
+"home_points": 21,
+"away_points": 28
+},
+{
+"espn_game_id": "401767161",
+"game_date": "2025-09-13",
+"espn_home_id": "2127",
+"espn_away_id": "2815",
+"home_points": 28,
+"away_points": 35
+},
+{
+"espn_game_id": "401767531",
+"game_date": "2025-10-04",
+"espn_home_id": "2678",
+"espn_away_id": "236",
+"home_points": 14,
+"away_points": 21
+},
+{
+"espn_game_id": "401767560",
+"game_date": "2025-10-11",
+"espn_home_id": "2193",
+"espn_away_id": "2678",
+"home_points": 45,
+"away_points": 10
+},
+{
+"espn_game_id": "401767571",
+"game_date": "2025-11-15",
+"espn_home_id": "231",
+"espn_away_id": "2678",
+"home_points": 32,
+"away_points": 14
+},
+{
+"espn_game_id": "401767577",
+"game_date": "2025-10-25",
+"espn_home_id": "2382",
+"espn_away_id": "2678",
+"home_points": 62,
+"away_points": 0
+},
+{
+"espn_game_id": "401767581",
+"game_date": "2025-10-18",
+"espn_home_id": "2678",
+"espn_away_id": "2535",
+"home_points": 22,
+"away_points": 24
+},
+{
+"espn_game_id": "401767585",
+"game_date": "2025-11-01",
+"espn_home_id": "2643",
+"espn_away_id": "2678",
+"home_points": 35,
+"away_points": 24
+},
+{
+"espn_game_id": "401767587",
+"game_date": "2025-09-06",
+"espn_home_id": "2678",
+"espn_away_id": "366",
+"home_points": 42,
+"away_points": 7
+},
+{
+"espn_game_id": "401767588",
+"game_date": "2025-09-13",
+"espn_home_id": "2083",
+"espn_away_id": "2678",
+"home_points": 35,
+"away_points": 28
+},
+{
+"espn_game_id": "401767589",
+"game_date": "2025-09-20",
+"espn_home_id": "257",
+"espn_away_id": "2678",
+"home_points": 38,
+"away_points": 14
+},
+{
+"espn_game_id": "401767590",
+"game_date": "2025-11-08",
+"espn_home_id": "2678",
+"espn_away_id": "2747",
+"home_points": 10,
+"away_points": 52
+},
+{
+"espn_game_id": "401767591",
+"game_date": "2025-11-22",
+"espn_home_id": "2678",
+"espn_away_id": "2717",
+"home_points": 6,
+"away_points": 48
+},
+{
+"espn_game_id": "401767595",
+"game_date": "2025-10-04",
+"espn_home_id": "2900",
+"espn_away_id": "2086",
+"home_points": 14,
+"away_points": 21
+},
+{
+"espn_game_id": "401767679",
+"game_date": "2025-09-19",
+"espn_home_id": "322",
+"espn_away_id": "171",
+"home_points": 38,
+"away_points": 14
+},
+{
+"espn_game_id": "401773532",
+"game_date": "2025-10-26",
+"espn_home_id": "2122",
+"espn_away_id": "196",
+"home_points": 21,
+"away_points": 28
+},
+{
+"espn_game_id": "401773601",
+"game_date": "2025-11-01",
+"espn_home_id": "2438",
+"espn_away_id": "2122",
+"home_points": 35,
+"away_points": 24
+},
+{
+"espn_game_id": "401773672",
+"game_date": "2025-10-11",
+"espn_home_id": "2986",
+"espn_away_id": "455",
+"home_points": 45,
+"away_points": 10
+},
+{
+"espn_game_id": "401773798",
+"game_date": "2025-09-06",
+"espn_home_id": "2844",
+"espn_away_id": "559",
+"home_points": 42,
+"away_points": 7
+},
+{
+"espn_game_id": "401773799",
+"game_date": "2025-10-04",
+"espn_home_id": "2851",
+"espn_away_id": "2844",
+"home_points": 21,
+"away_points": 14
+},
+{
+"espn_game_id": "401773864",
+"game_date": "2025-09-13",
+"espn_home_id": "215",
+"espn_away_id": "2974",
+"home_points": 35,
+"away_points": 28
+},
+{
+"espn_game_id": "401774429",
+"game_date": "2025-09-13",
+"espn_home_id": "2419",
+"espn_away_id": "2044",
+"home_points": 28,
+"away_points": 35
+},
+{
+"espn_game_id": "401776998",
+"game_date": "2025-10-25",
+"espn_home_id": "2969",
+"espn_away_id": "127954",
+"home_points": 21,
+"away_points": 28
+},
+{
+"espn_game_id": "401778313",
+"game_date": "2025-12-26",
+"espn_home_id": "77",
+"espn_away_id": "2117",
+"home_points": 34,
+"away_points": 7
+}
+],
+"gaps": [],
+"expected": {
+"6386363": "401752803",
+"6389235": "401752909",
+"6394202": "401767591",
+"6395032": "401752874",
+"6395107": "401767590",
+"6403200": "401752831",
+"6403984": "401752817",
+"6404063": "401752858",
+"6409600": "401767577",
+"6409720": "401762434",
+"6409730": "401767587",
+"6409750": "401767588",
+"6409756": "401767589",
+"6409789": "401767531",
+"6409798": "401767560",
+"6409809": "401767581",
+"6409819": "401767585",
+"6409832": "401767571",
+"6412825": "401752922",
+"6414836": "401752883",
+"6415383": "401752905",
+"6416019": "401752851",
+"6416103": "401752866",
+"6416141": "401752896",
+"6501757": "401778313"
+}
+}
+}
