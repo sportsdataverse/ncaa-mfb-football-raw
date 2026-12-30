@@ -1,0 +1,2 @@
+ay2027: 1676/1676 matched  [{'match_method': 'score_exact', 'len': 1087}, {'match_method': 'single_team_window', 'len': 1}, {'match_method': 'pair_window', 'len': 5}, {'match_method': 'score_pair', 'len': 14}, {'match_method': 'single_team', 'len': 15}, {'match_method': 'date_window', 'len': 57}, {'match_method': 'score_window', 'len': 223}, {'match_method': 'unordered_pair', 'len': 4}, {'match_method': 'exact', 'len': 270}]
+EXIT=0
