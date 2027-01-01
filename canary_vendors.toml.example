@@ -26,6 +26,19 @@ name = "decodo"
 type = "proxy_browser"
 proxies = ["http://<USER>:<PASS>@gate.decodo.com:7000"]
 
+# Evomi Core Residential (rotating residential), the backup to Decodo. The text after the plain password is settings:
+# country-US keeps to US addresses. session-<6 to 10 letters or digits> keeps one address for up to lifetime minutes
+# (30 if left out, 1440 at most), though Evomi may swap it sooner. List at least one URL per worker, each with its own
+# session id: shards start at different places in the list.
+# USER, PASS and the host are EVOMI_USER_NAME, EVOMI_PASSWORD and EVOMI_HOSTNAME.
+[[vendor]]
+name = "evomi"
+type = "proxy_patchright"
+proxies = [
+  "http://<USER>:<PASS>_country-US_session-<ID1>_lifetime-60@core-residential.evomi.com:1000",
+  "http://<USER>:<PASS>_country-US_session-<ID2>_lifetime-60@core-residential.evomi.com:1000",
+]
+
 # --- Class 2: managed unblocker (solves Akamai server-side) -----------------
 # Zyte API -- URL in, solved HTML out. Easiest self-serve ($5 free credit).
 # render = "browserHtml" (JS-rendered) or "httpResponseBody" (raw bytes).

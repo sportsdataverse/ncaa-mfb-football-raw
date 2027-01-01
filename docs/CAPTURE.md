@@ -25,6 +25,9 @@ Two ways to connect, and the capture needs one of them:
 - Otherwise `scripts/_env.sh` builds `MFB_PROXY_POOL` from the proxy credentials in `.Renviron`.
 - `run_backfill_all.sh` never uses `.Renviron`. It uses `decodo_patchright` from `canary_vendors.toml` unless you set
   `NCAA_VENDOR` to another service there.
+- **Evomi is the backup to Decodo.** `NCAA_VENDOR=evomi` switches a run over once its entry is filled in. It passed the
+  men's basketball service check on 2027-01-01 (20 of 20 pages, one run from a home connection) and has not been tried
+  on football. More addresses do not raise the worker limit above.
 
 Every launcher sources `scripts/_venv.sh`, which uses this repository's own `.venv` and syncs it to `uv.lock` first.
 Set `PY=` to use another interpreter.
